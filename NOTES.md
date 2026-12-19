@@ -5,9 +5,108 @@ to the fork's `main` (as a fix) and get a line here.
 
 ## Status
 
+- 2026-12-19: **reaches the title menu at full speed.** Boot, the copyright screen,
+  the Incognito movie, then the title: logo, ONE PLAYER / MULTI-PLAYER / OPTIONS /
+  MOVIES / LOAD GAME and the button legend over the Sweet Tooth picture, as in the
+  real game. About 30 s from start to the menu (vsync 1800). Next: going into the
+  menus with the pad, the movies between them, a match.
 - 2026-12-19: set up. The disc is extracted, the function map is done, the program
-  is translated and the runner builds (`ps2EntryRunner`, 71 MB, no errors). Nothing
-  has run yet: first boot is next.
+  is translated and the runner builds (`ps2EntryRunner`, 71 MB, no errors).
+
+## Bring-up: problems and fixes (2026-12-19)
+
+In the order they came up (NEW_GAME.md section 5: first picture, menus, movies, ...).
+
+1. **Boot hung in MTAPMAN** (multitap). Run as the game's real module in the IOP
+   emulator, its port open waits for SIO2 hardware that is not there. Fix (main):
+   the `sceMtap*` library calls are answered on the EE side (ports open, no multitap).
+   `recomp/config.toml` was regenerated so the six functions bind to those handlers.
+2. **989SND printed garbage arguments.** The IOP emulator started modules with the
+   argument byte count and raw bytes instead of `start(argc, argv)`. Fix (main);
+   989SND now prints `Streaming = 59, 60, 61, 62`.
+3. **Boot hung in `lgDevInit`** (Logitech wheel): with no USB host the wheel driver
+   never starts its RPC server and the bind waits forever. Fix (game override,
+   `tmb_overrides.cpp`): the nine wheel library entry points return 0
+   (`PS2X_TMB_NOWHEEL=0` turns it off).
+4. **The copyright movie looked dark and smeared.** Not a bug: the shots landed in
+   the movie's own fade transitions. Checked against an ffmpeg decode of the stream
+   in `COPYRT.PSS` (`PS2X_MPEG_ES_DUMP` writes what the decoder was given; frame 130:
+   max 18 / mean 3.23 in the reference, 18 / 3.22 in GS memory). The real problem was
+   placement: the screen uses both display circuits (PMODE 0xFF03), circuit 1 a menu
+   layer (fbp 371, 640x448 at DY 50) over circuit 2 the movie/picture layer (fbp 140,
+   640x368 at DY 90), and the merge drew both from the top left. Fix (main): each
+   circuit at its DISPLAY position. The GPU (hires) window copy holds one buffer, so
+   for such screens the window shows the merged PS2-sized picture.
+5. **A band of texture memory under the title picture.** Circuit 2's DISPLAY said
+   2048 lines: `setPMODE__F12PMODESetting` builds it from `sceMpeg.width/height`,
+   which the libmpeg HLE's `sceMpegReset` zeroed. Fix (main): reset keeps them, like
+   libmpeg. (The same HLE also writes 0 to 0x171904, a leftover hard-coded address;
+   in TMB that is code, which the translated program never reads: harmless, left.)
+6. **Teal garbage over the title.** The menu layer was never cleared:
+   `sceGsSetDefClear` was empty and `sceGsPutDrawEnv` applied 8 fixed register pairs,
+   while TMB's `ieGsPutDrawEnv` patches the GIF tag's NLOOP to 16 or 22 (drawing
+   environment plus clear) and relies on libgraph sending tag + NLOOP quadwords.
+   Fix (main): both as libgraph does them.
+7. **From ~26 s on, speed 25-80% and VU1 "reserved instruction" errors** (oversized
+   XGKICK tags). The VIF1 parser lost the command boundaries: a GIF IMAGE packet sent
+   through DIRECT may continue in the next DIRECT's data, and the parser instead read
+   the VIF codes after the DIRECT as image data (texture bytes then ran as VIF codes:
+   MSCAL past the end of VU1 code). `PS2X_VU1_EXACT=1` still failed, which ruled out
+   the VU1 translation. Fix (main): image data owed by PATH2 comes only from the next
+   DIRECT payloads, and a DIRECT cut by the end of a transfer continues in the next.
+   Since then: 100% speed, no VU1 errors.
+8. **The title menu text never showed** (only the picture). Two causes:
+   - The libgraph image functions: `sceGsSetDefLoadImage`/`StoreImage` wrote a private
+     12-byte record, but TMB's texture code (`texmSetupTexture`, `fontInit`) builds its
+     uploads around libgraph's real 6-quadword packet and sends it itself. Fix (main):
+     the four functions rebuilt from the libgraph code in TMB's program (0x203F30-
+     0x204A64; `tools/eedis.py` skips functions bound to stubs, so a raw disassembly).
+   - Presentation timing. TMB draws its menu layer in place, one field at a time:
+     each frame it sets SCANMSK to 2 or 3 (only odd or even lines), clears that field
+     right after the vblank (`timer1Handler` waits in `sceGsSyncV`, then
+     `ieGsPutDrawEnv` with the clear) and redraws it at the end of the frame (`hier`,
+     `fontDmaFontData`), while the TV shows the other field (FIELD-mode interlace).
+     The engine ignores SCANMSK, so the clear wipes both fields, and the presenter
+     copied GS memory just after each vblank: always right after the clear. Fix
+     (main): at each vblank start a marker goes into the DMA/GS stream behind
+     everything sent before it, the GS worker copies GS memory there, and the window
+     shows that copy (`PS2X_VSYNC_CAPTURE=0`: the old way). SCANMSK stays unemulated
+     on purpose: full progressive frames look better than woven fields.
+
+How these were found: `PS2X_FRAMEDUMP` (every draw of one frame), `PS2X_PROBE`
+(what covers one pixel), the new `PS2X_SHOT_CIRCUITS` (each circuit and its alpha),
+`PS2X_WRITEWATCH`, `PS2X_VIF1_BADCODE`, and the game's own symbols.
+
+## Engine fixes on `main` (Manhunt can merge them)
+
+`97ac456..1f47101`, eight commits: IRX argv; sceMtap; sceMpegReset keeps the size
+(+ `PS2X_MPEG_ES_DUMP`); VIF1 DIRECT continuation (+ `PS2X_VIF1_BADCODE`, XGKICK
+tag print); libgraph clear / draw environment / image functions; circuit placement
+and the hires fallback for merged screens; the vblank capture; `PS2X_SHOT_CIRCUITS`.
+Worth a Manhunt re-test after merging: its movies (sceMpegReset), anything that reads
+the frame back (it uses `sceGsSetDefStoreImage`/`sceGsExecStoreImage`), VIF1 DIRECT
+texture uploads, and the presentation in general (vblank capture; compare with
+`PS2X_VSYNC_CAPTURE=0`). The game branch is `main` + `tmb_overrides.cpp`.
+
+## New test switches
+
+- `PS2X_SHOT_CIRCUITS=1` (with `PS2X_SHOT_VSYNC`): `_c1/_c2.png` and `_c1a/_c2a.png`
+  (alpha as grey), what each display circuit reads before the merge.
+- `PS2X_VSYNC_CAPTURE=0`: present live GS memory instead of the vblank copy.
+- `PS2X_VIF1_BADCODE=file`: the VIF1 stream at the first impossible code.
+- `PS2X_MPEG_ES_DUMP=file`: the video stream given to the MPEG decoder.
+- `PS2X_TMB_NOWHEEL=0`: let the game talk to the (absent) wheel driver.
+
+## Reference: the Windows recomp
+
+`reference/TMB_Recomp` (git-ignored) is a read-only clone of TheBozos/TMB_Recomp, a
+Windows recomp of the same game, used only for hints. Its `docs/RECOMP_NOTES.md` met
+several of the same problems (cleared menu layer, sceMpegReset, libgraph image
+packets) and lists what is ahead: movies that never end (every PSS is N sectors plus
+the 4-byte program end code), 989snd's RPC servers needing their own thread (level
+load hang), matches in interlaced FRAME mode on 640x256 buffers (`sceGsResetGraph`
+must set SMODE1/SMODE2), masked DMAC completions staying pending (a freeze in
+`particleDraw`), and `sceGsStoreImage`'s 0x70-byte layout (a lens flare crash).
 
 ## Setup (2026-12-19)
 

@@ -6,6 +6,8 @@ Usage:
   iso9660.py IMAGE cat NAME             print a small file (e.g. /SYSTEM.CNF)
   iso9660.py IMAGE extract NAME OUTDIR  extract one file
   iso9660.py IMAGE extract-all OUTDIR   extract every file (the game's folder tree)
+  iso9660.py IMAGE lbn SECTOR...        which file holds each sector (hex 0x.. or decimal),
+                                        and the offset into it
 """
 import os
 import struct
@@ -104,6 +106,13 @@ def main():
             count += 1
             total += size
         print(f'wrote {count} files ({total / 1e9:.2f} GB) to {root}')
+    elif cmd == 'lbn' and len(sys.argv) >= 4:
+        files = [(lba, size, path) for path, size, lba, is_dir in iso.files() if not is_dir]
+        for arg in sys.argv[3:]:
+            sector = int(arg, 0)
+            hits = [f'{path} +{(sector - lba) * SECTOR:#x}' for lba, size, path in files
+                    if lba <= sector < lba + max(1, (size + SECTOR - 1) // SECTOR)]
+            print(f'{sector:#x}: {", ".join(hits) or "no file"}')
     elif cmd == 'extract' and len(sys.argv) == 5:
         path, size, lba, _ = iso.find(sys.argv[3])
         os.makedirs(sys.argv[4], exist_ok=True)

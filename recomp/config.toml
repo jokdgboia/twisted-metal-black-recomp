@@ -67,6 +67,12 @@ stubs = [
   "scePadGetSlotMax@0x002060F0",
   "scePadGetModVersion@0x00206158",
   "scePadSetWarningLevel@0x002061C0",
+  "sceMtapInit@0x00206250",
+  "sceMtapPortOpen@0x002064D0",
+  "sceMtapPortClose@0x00206540",
+  "sceMtapGetConnection@0x002065B0",
+  "sceMtapChangeThreadPriority@0x00206620",
+  "sceMtapGetModVersion@0x00206690",
   "sceMcInit@0x002066F8",
   "sceMcChangeThreadPriority@0x00206878",
   "sceMcGetSlotMax@0x00206908",
@@ -416,12 +422,6 @@ entry_points = [
   "sceGsSetHalfOffset@0x00204AC8",
   "sceGsSetHalfOffset2@0x00204D30",
   "_send_to_iop@0x00204E80",
-  "sceMtapInit@0x00206250",
-  "sceMtapPortOpen@0x002064D0",
-  "sceMtapPortClose@0x00206540",
-  "sceMtapGetConnection@0x002065B0",
-  "sceMtapChangeThreadPriority@0x00206620",
-  "sceMtapGetModVersion@0x00206690",
   "_type2id@0x002078E0",
   "_pack_header@0x00207F70",
   "_system_header@0x002080C0",
@@ -1247,7 +1247,6 @@ critical = [
   "hierMulEoForObjAsm", # Uses SIMD instructions
   "hierCacheForAsm", # Uses SIMD instructions
   "_send_to_iop", # Uses SIMD instructions
-  "sceMtapInit", # Contains heavy loops
   "_rix_000", # Uses SIMD instructions
   "_ri0_000", # Uses SIMD instructions
   "_rix_001", # Uses SIMD instructions
