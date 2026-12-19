@@ -6,7 +6,8 @@ to the fork's `main` (as a fix) and get a line here.
 ## Status
 
 - 2026-12-19: set up. The disc is extracted, the function map is done, the program
-  is translated and the runner builds. Nothing has run yet: first boot is next.
+  is translated and the runner builds (`ps2EntryRunner`, 71 MB, no errors). Nothing
+  has run yet: first boot is next.
 
 ## Setup (2026-12-19)
 
@@ -52,7 +53,7 @@ What was done, so it can be repeated:
    the repo root): 56 function ends capped at the next function, 3 small gaps filled,
    354 library bindings.
 6. `ps2_recomp recomp/ghidra/tmb_merged.toml` (4 s, 25,372 files), `sync_runner.sh`,
-   then the runner build.
+   then the runner build: 2.5 minutes from scratch (Manhunt's took about 7).
 
 ## The program
 
