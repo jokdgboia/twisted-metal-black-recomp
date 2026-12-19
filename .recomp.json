@@ -1,0 +1,16 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Twisted Metal: Black",
+  "system": "PS2",
+  "type": "recomp",
+  "original": { "region": "USA", "revision": "1.00", "serial": "SCUS-97101" },
+  "project": "Twisted Metal: Black Recomp",
+  "status": "exploring",
+  "targets": ["macOS"],
+  "toolchain": "Ps2recomp",
+  "approach": "Static recompilation with PS2Recomp into a native Apple Silicon app, using the engine fork built for Manhunt",
+  "maintainers": [{ "name": "jokdgboia", "link": "https://github.com/jokdgboia" }],
+  "links": [{ "label": "Engine fork", "url": "https://github.com/jokdgboia/PS2Recomp/tree/twistedmetalblack-recomp" }],
+  "tags": ["apple-silicon"],
+  "notes": "Just started: the game's program is translated and the native build compiles; first boot is next. The repository holds the tools and notes; it contains no game data, so you need your own copy of the game."
+}

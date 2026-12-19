@@ -1,0 +1,29 @@
+# Game content: the disc image and everything extracted or generated from it.
+*.iso
+extracted/
+recomp/game/
+recomp/output/
+recomp/ghidra/output/
+recomp/ghidra/project/
+recomp/vu1capture/
+recomp/play/
+recomp/perf/
+# Ghidra's function maps: regenerable in under a minute (the program has symbols).
+recomp/ghidra/*.csv
+# The engine is its own git checkout (jokdgboia/PS2Recomp, branch twistedmetalblack-recomp).
+PS2Recomp/
+# Downloaded tools, if this project ever gets its own copies.
+third_party/
+# Logs and scratch output.
+*.log
+*.out
+__pycache__/
+*.pyc
+.DS_Store
+recomp/testcard/
+recomp/cards/
+recomp/savestates/
+recomp/textures/
+recomp/regress/
+recomp/runs/
+recomp/shots/
