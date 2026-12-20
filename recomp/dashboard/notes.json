@@ -1,63 +1,158 @@
 {
  "about": "Kept by hand. tools/dashboard_stats.py turns it, with the run logs, into the dashboard's data files. Statuses: done, working, to do, later.",
  "layers": [
-  {"layer": "Runner builds", "status": "done", "when": "2026-12-19",
-   "detail": "Disc extracted, function map from Ghidra, program translated; ps2EntryRunner builds in 2.5 minutes."},
-  {"layer": "First picture", "status": "done", "when": "2026-12-19",
-   "detail": "Boot hangs in the multitap module and the wheel driver fixed; the copyright screen and the opening movie show."},
-  {"layer": "Menus", "status": "done", "when": "2026-12-19",
-   "detail": "Title menu at full speed about 30 s after start; menu text, both display circuits and the menu layer's field-by-field drawing fixed. The pad goes ONE PLAYER, Story, Junkyard Dog."},
-  {"layer": "Movies", "status": "done", "when": "2026-12-20",
-   "detail": "Opening and story movies play; skipping one with X froze until the main thread got priority 1, as on a PS2."},
-  {"layer": "A match in 3D", "status": "done", "when": "2026-12-20",
-   "detail": "Junkyard Dog, level 1: the car, the yard and the HUD look right; first at 20% speed."},
-  {"layer": "A match at full speed", "status": "done", "when": "2026-12-20",
-   "detail": "100% in the default view at 4x resolution after translating the VU1 programs and four engine fixes; heavy fights dip to 84-96%, the rear view to 67-100%."},
-  {"layer": "Sound", "status": "to do", "when": "",
-   "detail": "Plays: in the logs the output peaks at -7 to 0 dB in the menus and the match, with no gaps in the queue. Nobody has listened yet; 0 dB peaks may mean clipping."},
-  {"layer": "Saves", "status": "to do", "when": "",
-   "detail": "The memory card answers at boot; saving and loading a story untested (tests use a copy of the card)."}
+  {
+   "layer": "Runner builds",
+   "status": "done",
+   "when": "2026-12-19",
+   "detail": "Disc extracted, function map from Ghidra, program translated; ps2EntryRunner builds in 2.5 minutes."
+  },
+  {
+   "layer": "First picture",
+   "status": "done",
+   "when": "2026-12-19",
+   "detail": "Boot hangs in the multitap module and the wheel driver fixed; the copyright screen and the opening movie show."
+  },
+  {
+   "layer": "Menus",
+   "status": "done",
+   "when": "2026-12-19",
+   "detail": "Title menu at full speed about 30 s after start; menu text, both display circuits and the menu layer's field-by-field drawing fixed. The pad goes ONE PLAYER, Story, Junkyard Dog."
+  },
+  {
+   "layer": "Movies",
+   "status": "done",
+   "when": "2026-12-20",
+   "detail": "Opening and story movies play; skipping one with X froze until the main thread got priority 1, as on a PS2."
+  },
+  {
+   "layer": "A match in 3D",
+   "status": "done",
+   "when": "2026-12-20",
+   "detail": "Junkyard Dog, level 1: the car, the yard and the HUD look right; first at 20% speed."
+  },
+  {
+   "layer": "A match at full speed",
+   "status": "done",
+   "when": "2026-12-20",
+   "detail": "100% in the default view at 4x resolution after translating the VU1 programs and four engine fixes; heavy fights dip to 84-96%, the rear view to 67-100%."
+  },
+  {
+   "layer": "Sound",
+   "status": "working",
+   "when": "2026-12-20",
+   "detail": "Menus, match and now the movies play sound; the movie sound matches the files bit for bit while the game feeds it. Left: the last half second of each movie repeats a short loop (fix in test), and the match mix clips on about 0.3% of samples (finding out why). Nobody has listened yet."
+  },
+  {
+   "layer": "Saves",
+   "status": "to do",
+   "when": "",
+   "detail": "The memory card answers at boot (no save yet). Next: Options, Save settings to memory card, then save after a match, on a copy of the card."
+  }
  ],
  "current": {
-  "task": "Sound and saves, after one last GPU-only check",
-  "why": "A match is playable at full speed; NEW_GAME.md's order goes on with sound, then saves.",
-  "updated": "2026-12-20T10:30+01:00",
+  "task": "Sound: movie endings and the loud match mix; then saves",
+  "why": "Movie sound works; two flaws left before asking the user to listen. Saves come next in NEW_GAME.md's order.",
+  "updated": "2026-12-20T12:00+01:00",
   "steps": [
-   {"step": "Read-back windows: a fill counts only where it covers the window", "status": "working",
-    "detail": "Built; waiting for a test run with the display asleep."},
-   {"step": "Sound: music, effects and voices in the menus, a movie and a match", "status": "to do",
-    "detail": "Check levels and gaps in the logs, then ask the user to listen."},
-   {"step": "Saves: save after the first match and load it back", "status": "to do",
-    "detail": "On a copy of the memory card, never the user's own."},
-   {"step": "Heavy fights: VU1 work on the DMA worker", "status": "later",
-    "detail": "The worker is about 82% busy with the rear view on: VU1 code 52%, VIF unpack 12%, GIF 9%."}
+   {
+    "step": "Movie sound through the SPU2's auto-DMA",
+    "status": "done",
+    "detail": "Engine main 5a3bdad. Checked against the movie files: bit-exact while the game feeds it (boot52)."
+   },
+   {
+    "step": "Movie endings: no repeating loop in the last half second",
+    "status": "working",
+    "detail": "The MPEG stand-in now takes a CD sector at a time up to 8 pictures ahead; built, waiting for a run with the display asleep."
+   },
+   {
+    "step": "Loud match mix: which voices clip",
+    "status": "working",
+    "detail": "0.3-0.4% of samples past full scale, up to 1.7x. A report of the voices behind it is built."
+   },
+   {
+    "step": "Saves: settings first, then a story save, then loading",
+    "status": "to do",
+    "detail": "On a copy of the memory card, never the user's own."
+   },
+   {
+    "step": "Heavy fights: VU1 work on the DMA worker",
+    "status": "later",
+    "detail": "The worker is about 82% busy with the rear view on: VU1 code 52%, VIF unpack 12%, GIF 9%."
+   }
   ]
  },
  "changes": [
-  {"when": "2026-12-20T10:30+01:00", "where": "game repo",
-   "what": "Progress dashboard: layers, current steps, speed per run and this change log."},
-  {"when": "2026-12-20T10:17+01:00", "where": "game repo",
-   "what": "A match is playable at full speed: 100% in the default view, 84-96% in heavy fights, 67-100% with the rear view on."},
-  {"when": "2026-12-20T10:15+01:00", "where": "engine main",
-   "what": "GPU-only drawing stops less often: top bytes of depth and frame pages, read-back windows for small reads (the lens flares), left-over texture slots (c2bc569)."},
-  {"when": "2026-12-20T10:15+01:00", "where": "engine main",
-   "what": "GPU redraw: the headlight pools no longer show as white patches; blends of the form Cd x (1 + As) are drawn (bde838a)."},
-  {"when": "2026-12-20T09:11+01:00", "where": "engine main",
-   "what": "VU1 programs translated ahead of time (2 images, 68 entry points, checked against the interpreter); the freeze this exposed fixed: a DMA interrupt held while its channel is off arrives when it is turned back on (6282b05)."},
-  {"when": "2026-12-20T08:40+01:00", "where": "engine main",
-   "what": "A match runs in 3D at 20% speed; skipping the story movie works: InitThread puts the main thread at priority 1, like the PS2's kernel library (2268c10)."},
-  {"when": "2026-12-19T21:29+01:00", "where": "engine main",
-   "what": "Title menu at full speed. Eight engine fixes: IRX arguments, multitap, MPEG picture size, VIF1 DIRECT image data, libgraph clear and image functions, display circuit placement, the vblank copy, circuit shots (97ac456..1f47101)."},
-  {"when": "2026-12-19T21:28+01:00", "where": "game override",
-   "what": "Boot no longer hangs waiting for the Logitech wheel driver: its nine library calls answer 0 (tmb_overrides.cpp)."},
-  {"when": "2026-12-19T18:02+01:00", "where": "game repo",
-   "what": "The runner builds: 71 MB, 2.5 minutes from scratch, no errors."},
-  {"when": "2026-12-19T18:01+01:00", "where": "game repo",
-   "what": "Set up: disc extracted, function map from Ghidra, program translated."}
+  {
+   "when": "2026-12-20T11:53+01:00",
+   "where": "game repo",
+   "what": "Notes: the movies have sound; the end-of-movie loop explained (the read loop stops sending sound early)."
+  },
+  {
+   "when": "2026-12-20T11:49+01:00",
+   "where": "engine main",
+   "what": "Movie sound: the SPU2 plays auto-DMA transfers started by IOP code, at the game's volume (5a3bdad); read-back window counters fixed (08bfedd)."
+  },
+  {
+   "when": "2026-12-20T11:27+01:00",
+   "where": "game repo",
+   "what": "Ready to play: a Mac app and a launcher that backs up the memory card, keeps a session log and runs a copy of the last checked build."
+  },
+  {
+   "when": "2026-12-20T10:30+01:00",
+   "where": "game repo",
+   "what": "Progress dashboard: layers, current steps, speed per run and this change log."
+  },
+  {
+   "when": "2026-12-20T10:17+01:00",
+   "where": "game repo",
+   "what": "A match is playable at full speed: 100% in the default view, 84-96% in heavy fights, 67-100% with the rear view on."
+  },
+  {
+   "when": "2026-12-20T10:15+01:00",
+   "where": "engine main",
+   "what": "GPU-only drawing stops less often: top bytes of depth and frame pages, read-back windows for small reads (the lens flares), left-over texture slots (c2bc569)."
+  },
+  {
+   "when": "2026-12-20T10:15+01:00",
+   "where": "engine main",
+   "what": "GPU redraw: the headlight pools no longer show as white patches; blends of the form Cd x (1 + As) are drawn (bde838a)."
+  },
+  {
+   "when": "2026-12-20T09:11+01:00",
+   "where": "engine main",
+   "what": "VU1 programs translated ahead of time (2 images, 68 entry points, checked against the interpreter); the freeze this exposed fixed: a DMA interrupt held while its channel is off arrives when it is turned back on (6282b05)."
+  },
+  {
+   "when": "2026-12-20T08:40+01:00",
+   "where": "engine main",
+   "what": "A match runs in 3D at 20% speed; skipping the story movie works: InitThread puts the main thread at priority 1, like the PS2's kernel library (2268c10)."
+  },
+  {
+   "when": "2026-12-19T21:29+01:00",
+   "where": "engine main",
+   "what": "Title menu at full speed. Eight engine fixes: IRX arguments, multitap, MPEG picture size, VIF1 DIRECT image data, libgraph clear and image functions, display circuit placement, the vblank copy, circuit shots (97ac456..1f47101)."
+  },
+  {
+   "when": "2026-12-19T21:28+01:00",
+   "where": "game override",
+   "what": "Boot no longer hangs waiting for the Logitech wheel driver: its nine library calls answer 0 (tmb_overrides.cpp)."
+  },
+  {
+   "when": "2026-12-19T18:02+01:00",
+   "where": "game repo",
+   "what": "The runner builds: 71 MB, 2.5 minutes from scratch, no errors."
+  },
+  {
+   "when": "2026-12-19T18:01+01:00",
+   "where": "game repo",
+   "what": "Set up: disc extracted, function map from Ghidra, program translated."
+  }
  ],
  "runs": {
   "boot46": "Profiled the DMA worker with macOS sample.",
-  "boot50": "The longest match run: 200 s."
+  "boot50": "The longest match run: 200 s.",
+  "boot52": "First run with movie sound: checked against the movie files."
  },
  "left_out": {
   "boot51": "The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap)."
