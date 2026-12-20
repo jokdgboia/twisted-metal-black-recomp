@@ -5,6 +5,10 @@ to the fork's `main` (as a fix) and get a line here.
 
 ## Status
 
+- 2026-12-20: **the crash in the menus is fixed** (the car select screen ended the
+  game after about eight cars; item 15). The play copy is now engine 1cf7088: movie
+  sound and this fix. The movies' last half second still repeats a short loop: the
+  fix tried for it hung the car select screen (item 14), so it was set aside.
 - 2026-12-20: **the movies have sound** (opening movies and the story movie,
   bit-exact against the files while the game feeds it; item 14). Their last half
   second repeats a short loop: fix in test. Not in the play copy yet.
@@ -46,7 +50,10 @@ The same kit as Manhunt's, game names changed:
 - The play copy, `recomp/play/ps2EntryRunner` with `BUILD.txt`, is the last build
   that was checked; rebuilds don't touch it. `tools/update_play_copy.sh` replaces
   it after a check (it refuses while the game is running). First copy: engine
-  2ab9fdf, built from the committed files while unchecked work sat aside.
+  2ab9fdf, built from the committed files while unchecked work sat aside. Second
+  (2026-12-20 12:25): engine 1cf7088, movie sound and the menu crash fix.
+- Session logs are the first place to look when the player reports a problem: the
+  first crash (item 15) was the last line of `recomp/sessions/play_20261220_120954.log`.
 - The player's card is `recomp/game/mc0` (and `mc1`), empty on 2026-12-20. Test
   runs keep using `recomp/testcard`. Before building or running anything, check
   that the player isn't playing: `pgrep -lx ps2EntryRunner` also finds the play copy.
@@ -187,8 +194,27 @@ In the order they came up (NEW_GAME.md section 5: first picture, menus, movies, 
     has data to demux, and the MPEG stand-in took the whole read buffer per
     `sceMpegDemuxPssRing` call (~200 sectors, ~20 pictures decoded ahead), so the
     last demux came ~0.6 s before the last picture. The Windows recomp found the
-    same (its notes, "Movie sound"). Fix in test: take a sector at a time up to the
-    existing 8-pictures-ahead limit.
+    same (its notes, "Movie sound"). Tried: take a sector at a time up to the
+    existing 8-pictures-ahead limit (`[MPEG:programEnd] decoded=7` instead of 19).
+    It hung the car select screen (boot53): when the player changes car mid-clip,
+    `updateMpegMovieDecoding` calls `videoDecAbort`, then `videoDecFlush` (a
+    sequence end code into the game's video input buffer), then waits at 0x1def08
+    until `videoDecIsFlushed` or the decoder thread's state is 3. On the PS2 that
+    end code ends the decoding. The stand-in decodes the demuxed stream and never
+    sees it, so the decoder thread waited in `sceMpegGetPicture` for pictures the
+    game had stopped demuxing; taking the whole buffer had always left it pictures
+    to finish on (it checks for the abort after each picture). Set aside, the patch
+    kept outside git: it needs the stand-in to end a movie the game flushes early.
+15. **Crash in the menus: "EE invocation stack space exhausted"** (2026-12-20, the
+    player's first session: the car select screen, after scrolling through about
+    eight cars, 42 s in). Each car plays a short movie (`CI2_CS.PSS`, ...) and the
+    movie player creates a decoder thread for each. The EE scheduler runs interrupt
+    handlers and callbacks on 16 KB guest stacks cached per (thread id, depth), from
+    a 256 KB area (16 stacks), never freed; thread ids rotate, so every new thread
+    that ran a handler took a new stack. Fix (main, c991e23): a deleted thread's
+    stacks go to a free list that later threads take first. Checked (boot54): 54
+    car changes, most cutting a movie short: 3 stacks reserved in all, no error,
+    full speed.
 
 Measuring: run with the display asleep, as `tools/run_boot.py` assumes. With the
 display on and the runner's window behind another app (a video playing), macOS slows
@@ -238,6 +264,12 @@ debug-counter fix for the read-back windows. Manhunt plays its movie sound throu
 the EE-side sceSdRemote stand-in, not through libsd on the IOP, so its movies
 should not change; its save states still load (the SPU2 section only gained fields
 at its end). Worth a look in Manhunt's log: the clipping count.
+
+`c991e23` (2026-12-20): a deleted thread's invocation stacks (the 16 KB guest stacks
+interrupt handlers and callbacks run on) are reused; before, each new thread id took
+a new one and the sixteen ran out ("EE invocation stack space exhausted"). Any game
+that creates and deletes threads as it goes (one per movie, per load) needs it.
+Save states: the scheduler section gained a field at its end; older states load.
 
 ## New test switches
 
