@@ -5,6 +5,10 @@ to the fork's `main` (as a fix) and get a line here.
 
 ## Status
 
+- 2026-12-20: **the menus after a match run at full speed again** (they had dropped
+  to 14%, item 16) and **the keyboard controls follow the game's own** (the player
+  could not shoot: fire was on Shift, item 17). Every PS2 button was checked in a
+  match. The play copy is now engine 2722b35.
 - 2026-12-20: **the crash in the menus is fixed** (the car select screen ended the
   game after about eight cars; item 15). The play copy is now engine 1cf7088: movie
   sound and this fix. The movies' last half second still repeats a short loop: the
@@ -51,7 +55,17 @@ The same kit as Manhunt's, game names changed:
   that was checked; rebuilds don't touch it. `tools/update_play_copy.sh` replaces
   it after a check (it refuses while the game is running). First copy: engine
   2ab9fdf, built from the committed files while unchecked work sat aside. Second
-  (2026-12-20 12:25): engine 1cf7088, movie sound and the menu crash fix.
+  (2026-12-20 12:25): engine 1cf7088, movie sound and the menu crash fix. Third
+  (2026-12-20 13:38): engine 2722b35, the menus after a match at full speed.
+- Keyboard (`controls.txt`, made from `tools/controls_default.txt`; the table at its
+  top): drive W A S D or the arrows, gas Z (twice: turbo), turbo B, brake C, tight
+  turn X, machine gun SPACE or J, fire weapon F or K, weapons Q / E (or U / O), rear
+  view V or R, pause ESC or P, camera TAB + down, HUD TAB + right; menus: RETURN or X
+  to choose, BACKSPACE or V back. Window keys: picture 7, resolution 8, texture
+  filter 9, texture pack 0, save state F5, load F9, slot F6, fullscreen F11 or
+  Cmd+F. The player's first `controls.txt` (the old layout) is kept as
+  `recomp/sessions/controls_before_20261220.txt`. A connected controller works as
+  on the PS2.
 - Session logs are the first place to look when the player reports a problem: the
   first crash (item 15) was the last line of `recomp/sessions/play_20261220_120954.log`.
 - The player's card is `recomp/game/mc0` (and `mc1`), empty on 2026-12-20. Test
@@ -215,6 +229,33 @@ In the order they came up (NEW_GAME.md section 5: first picture, menus, movies, 
     stacks go to a free list that later threads take first. Checked (boot54): 54
     car changes, most cutting a movie short: 3 stacks reserved in all, no error,
     full speed.
+16. **The menus after a match ran at 14%** (2026-12-20, the player's second session,
+    `recomp/sessions/play_20261220_125150.log`: `[slowloop]` passes of ~230 ms with
+    "920 frame uploads (920 KB)", `hdwait` ~2 s per 2 s). The title movie behind the
+    menus is decoded on the CPU and written to GS memory as 16x16 blocks, one image
+    transfer each (920 for 640x368). After a match the GPU redraw treats the movie
+    buffer as a frame buffer, so it replayed each block as its own upload and copy
+    draw. Fix (main, 3408350): the uploads into one frame buffer up to the next draw
+    go to the GPU joined into strips, then rectangles, in their order: one upload a
+    picture (two when the window took the stream mid-picture). A randomized check
+    against the one-by-one path (20,000 runs) found no difference. Checked: boot63
+    quits a match to the title, which runs at 99-101% (before: 14%), no slow passes.
+17. **"Can't shoot"** (the same session). The game was fine: the keys were the
+    engine's defaults, made for Manhunt: fire weapon on left Shift, machine gun on
+    right Shift (Shift pressed five times can also bring up macOS's Sticky Keys
+    question), SPACE a second X. New `tools/controls_default.txt`, laid out after
+    the game's own CLASSIC controls (Options > Controls, then left/right on
+    CONTROLS): L2 fire weapon, R2 machine gun, L1/R1 weapon select, Triangle rear
+    view, Square gas (twice: turbo), Circle brake, X tight turn, d-pad
+    forward/reverse/steer, R3 turbo, Select + down camera, Select + right HUD. The
+    window keys moved from G H T Y (next to the fire keys) to 7 8 9 0. Each PS2 button
+    checked in a match with scripted presses and window pictures: L2 fires (the
+    count drops, an explosion), R2 fires (tracers, casings), L1/R1 change the weapon,
+    Triangle shows the rear view, Start pauses (boot58, boot63); d-pad up drives,
+    left steers, Circle lights the brake lights, d-pad down reverses (reversing
+    lights), R3 and Square twice use turbo (the bar drops), X turns tight (boot64);
+    Select + down changes the camera, Select + right the HUD (boot63). The keys file
+    loads without warnings (boot65).
 
 Measuring: run with the display asleep, as `tools/run_boot.py` assumes. With the
 display on and the runner's window behind another app (a video playing), macOS slows
@@ -271,6 +312,15 @@ a new one and the sixteen ran out ("EE invocation stack space exhausted"). Any g
 that creates and deletes threads as it goes (one per movie, per load) needs it.
 Save states: the scheduler section gained a field at its end; older states load.
 
+`3408350` (2026-12-20): the GPU redraw sends a frame buffer's uploads that lie edge to
+edge (up to the next draw) to the GPU together, as strips and then rectangles, in
+their order. A movie picture written as 16x16 blocks went up as 920 uploads and copy
+draws (~230 ms a frame on the M4); now one. Manhunt: worth a look at anything that
+writes pictures into a frame buffer the redraw tracks (movies once a level has run,
+loading screens); `[slowloop]` lines show "frame uploads" per pass.
+
+`29bded7` (2026-12-20): `PS2X_AUTOPRESS` takes `L3` and `R3` (the sticks pushed in).
+
 ## New test switches
 
 - `PS2X_SHOT_CIRCUITS=1` (with `PS2X_SHOT_VSYNC`): `_c1/_c2.png` and `_c1a/_c2a.png`
@@ -288,8 +338,15 @@ Save states: the scheduler section gained a field at its end; older states load.
   at most 200 s), for `tools/adma_check.py DUMP MOVIE.PSS...`.
 - Standard route to the first match (vsync-based, the same in every run):
   `PS2X_AUTOPRESS="v2000:X,v2600:X,v3400:X,v4200:X"` (ONE PLAYER, Story, Junkyard
-  Dog, skip the story movie); the match starts at about vsync 4780. Add
-  `v4800:X:900` (accelerate), `v5300:T:20` (rear view), R1 (fire) and stick moves.
+  Dog, skip the story movie); the match starts at about vsync 4780. In the game's
+  default (CLASSIC) controls add `v4900:U:400` or `S` (drive), `L2` (fire weapon),
+  `R2:150` (machine gun), `L1`/`R1` (weapon), `T:20` (rear view), `O` (brake), `R3`
+  (turbo), `X` with `L`/`R` (tight turn). Quit to the title from the match:
+  `ST`, then `D`, `X`, `U`, `X` 100 vsyncs apart (QUIT, then YES; NO is the default).
+- `PS2X_AUTOPRESS` buttons `L3`, `R3` (from 29bded7).
+- Window pictures in a match need `PS2X_SHOT_WINDOW=1`: in GPU-only drawing the
+  `vsync_*.png` pictures are the CPU's stale picture; `window_*.png` is what shows.
+- `PS2X_KEYMAP` is read from the runner's folder (`recomp/game`): give a full path.
 
 ## Progress dashboard
 

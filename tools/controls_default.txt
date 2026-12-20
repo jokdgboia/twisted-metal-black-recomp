@@ -1,6 +1,20 @@
-# Twisted Metal: Black controls for the keyboard. A connected game controller
-# works too (and suits a driving game better). The game's own Options menu shows
-# what each PS2 button does.
+# Twisted Metal: Black controls for the keyboard, made for the game's own
+# CLASSIC controls (its default; Options > Controls, then left/right on
+# CONTROLS, shows them). A connected game controller works too.
+#
+#   Drive        W A S D or the arrows   (forward, steer, reverse)
+#   Gas          Z                       (press twice quickly: turbo)
+#   Turbo        B
+#   Brake        C
+#   Tight turn   X
+#   Machine gun  SPACE or J
+#   Fire weapon  F or K                  (the weapon shown bottom right)
+#   Weapon       Q / E  or  U / O        (previous / next)
+#   Rear view    V or R
+#   Pause        ESC or P
+#   Camera       TAB + S (or down),  HUD: TAB + D (or right)
+#   Menus        arrows or WASD to move, RETURN or X to choose,
+#                BACKSPACE (or V) to go back
 #
 # Each line:  control = KEY, KEY     (one or more keys, or "none")
 # Key names:  A-Z  0-9  F1-F12  UP DOWN LEFT RIGHT  SPACE RETURN ESC TAB
@@ -9,47 +23,49 @@
 #             LBRACKET RBRACKET BACKSLASH MINUS EQUAL GRAVE
 #             PAGEUP PAGEDOWN HOME END
 # Lines starting with # are notes. Changes apply the next time the game starts.
-# Delete this file to get the defaults back.
+# Delete this file to get the defaults back. Shift is best left out: pressed
+# five times in a row, macOS may offer to turn on Sticky Keys.
 
-# Left stick (move_) and right stick (look_), pushed fully
-move_up = W
-move_down = S
-move_left = A
-move_right = D
-look_up = I
-look_down = K
-look_left = J
-look_right = L
-
-# Buttons
-cross = X, SPACE
-circle = C, ESC
-square = Z, KP0
-triangle = V, KP1
-l1 = Q
-r1 = E
-l2 = SHIFT
-r2 = RSHIFT
+# PS2 buttons, with what they do in CLASSIC
+up = W, UP                    # d-pad up: forward
+down = S, DOWN                # d-pad down: reverse
+left = A, LEFT                # d-pad left: steer left
+right = D, RIGHT              # d-pad right: steer right
+square = Z                    # gas (twice quickly: turbo)
+circle = C                    # brake
+cross = X, RETURN             # tight turn; in menus: choose
+triangle = V, R, BACKSPACE    # rear view; in menus: back
+r2 = SPACE, J                 # machine gun
+l2 = F, K                     # fire the selected weapon
+l1 = Q, U                     # previous weapon
+r1 = E, O                     # next weapon
+r3 = B                        # right stick pushed in: turbo
 l3 = none
-r3 = none
-start = RETURN
-select = TAB
+start = ESC, P                # pause
+select = TAB                  # with down: camera; with right: HUD
 
-# D-pad
-up = UP
-down = DOWN
-left = LEFT
-right = RIGHT
+# Sticks, pushed fully: CLASSIC steers with the left stick and uses the right
+# one for gas, both already on the keys above.
+move_up = none
+move_down = none
+move_left = none
+move_right = none
+look_up = none
+look_down = none
+look_left = none
+look_right = none
 
-# Window and emulator keys
+# Window and emulator keys (on the number row and F keys, away from the game's
+# keys, so a stray press in a fight changes nothing; on a Mac keyboard the F
+# keys may need Fn)
 save_state = F5          # save the current moment in the current slot (kept between sessions)
 load_state = F9          # go back to the moment in the current slot
 save_slot = F6           # pick the slot (1-4); shows when each was saved
-picture = G              # picture: soft (like a TV), smooth, sharp
+picture = 7              # picture: soft (like a TV), smooth, sharp
 fullscreen = F11         # Cmd+F works as well
-switch_resolution = H    # sharp picture <-> the PS2's own resolution
-switch_texture_filter = T # smooth textures <-> textures as on the PS2
-switch_texture_pack = Y  # texture pack on <-> off (reads the pictures again)
+switch_resolution = 8    # sharp picture <-> the PS2's own resolution
+switch_texture_filter = 9 # smooth textures <-> textures as on the PS2
+switch_texture_pack = 0  # texture pack on <-> off (reads the pictures again)
 
 fullscreen_at_start = no # yes: start in fullscreen
 hide_mouse = yes         # yes: no mouse pointer over the game picture

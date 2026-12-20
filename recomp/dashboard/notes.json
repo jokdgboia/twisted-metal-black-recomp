@@ -17,7 +17,7 @@
    "layer": "Menus",
    "status": "done",
    "when": "2026-12-19",
-   "detail": "Title menu at full speed about 30 s after start; menu text, both display circuits and the menu layer's field-by-field drawing fixed. The pad goes ONE PLAYER, Story, Junkyard Dog."
+   "detail": "Title menu at full speed about 30 s after start; menu text, both display circuits and the menu layer's field-by-field drawing fixed. The pad goes ONE PLAYER, Story, Junkyard Dog. After a match the menus had dropped to 14%: fixed (one upload per movie picture)."
   },
   {
    "layer": "Movies",
@@ -35,7 +35,7 @@
    "layer": "A match at full speed",
    "status": "done",
    "when": "2026-12-20",
-   "detail": "100% in the default view at 4x resolution after translating the VU1 programs and four engine fixes; heavy fights dip to 84-96%, the rear view to 67-100%."
+   "detail": "100% in the default view at 4x resolution after translating the VU1 programs and four engine fixes; heavy fights dip to 84-96%, the rear view to 67-100%. Every control checked; the keyboard layout follows the game's own."
   },
   {
    "layer": "Sound",
@@ -51,10 +51,20 @@
   }
  ],
  "current": {
-  "task": "Fixes from the first play session; then movie endings, the match mix, saves",
-  "why": "The user played the first copy and the game crashed on the car select screen. Fixed and in the play copy; the earlier sound work continues.",
-  "updated": "2026-12-20T12:35+01:00",
+  "task": "Fixes from the play sessions; then movie endings, the match mix, saves",
+  "why": "The user played twice: a crash on the car select screen, then slow menus after a match and no way to shoot from the keyboard. All three fixed and in the play copy (engine 2722b35); the earlier sound work continues.",
+  "updated": "2026-12-20T13:50+01:00",
   "steps": [
+   {
+    "step": "Menus after a match at 14% speed",
+    "status": "done",
+    "detail": "The title movie behind the menus arrives as 920 blocks of 16x16 pixels; after a match the GPU redraw sent each block to the GPU on its own (~230 ms a picture). Now one upload a picture (engine main 3408350). boot63: the title after quitting a match at 99-101%."
+   },
+   {
+    "step": "Keyboard controls (\"can't shoot\")",
+    "status": "done",
+    "detail": "Fire was on the Shift keys (the engine's defaults, made for Manhunt). New layout after the game's own CLASSIC controls: machine gun SPACE/J, fire weapon F/K, weapons Q/E, drive WASD or arrows, gas Z, turbo B, brake C, rear view V/R, pause ESC/P. Every PS2 button checked in a match (boot58, boot63, boot64)."
+   },
    {
     "step": "Crash on the car select screen (\"EE invocation stack space exhausted\")",
     "status": "done",
@@ -88,6 +98,26 @@
   ]
  },
  "changes": [
+  {
+   "when": "2026-12-20T13:50+01:00",
+   "where": "game repo",
+   "what": "Keyboard layout made from the game's own controls (fire on F/K, machine gun on SPACE/J, window keys moved to 7 8 9 0); notes on the menu slowdown and the controls."
+  },
+  {
+   "when": "2026-12-20T13:38+01:00",
+   "where": "play copy",
+   "what": "Updated to engine 2722b35: the menus after a match at full speed."
+  },
+  {
+   "when": "2026-12-20T13:38+01:00",
+   "where": "engine main",
+   "what": "PS2X_AUTOPRESS takes L3 and R3, the sticks pushed in (29bded7): the turbo button can be tested."
+  },
+  {
+   "when": "2026-12-20T13:34+01:00",
+   "where": "engine main",
+   "what": "The GPU redraw sends a frame buffer's edge-to-edge uploads together (3408350): the menus after a match back from 14% to full speed."
+  },
   {
    "when": "2026-12-20T12:27+01:00",
    "where": "game repo",
@@ -169,9 +199,20 @@
   "boot50": "The longest match run: 200 s.",
   "boot52": "First run with movie sound: checked against the movie files.",
   "boot53": "Car select stress test with the movie-ending change: hung when a clip was cut short.",
-  "boot54": "Car select stress test, crash fix only: 54 car changes, no error, full speed."
+  "boot54": "Car select stress test, crash fix only: 54 car changes, no error, full speed.",
+  "boot55": "Options screen: X on CONTROLS applies the options and leaves.",
+  "boot56": "Options screen: the control presets, changed with L/R.",
+  "boot57": "Every button in a match (its pictures were the CPU's stale ones).",
+  "boot58": "Every button in a match, window pictures: fire, weapon select, rear view, pause work.",
+  "boot59": "Quit from a match: NO is the default answer, so it went back to the match.",
+  "boot60": "Quit to the title with the first upload fix: one picture split across two passes (the 66% low).",
+  "boot61": "Pause menu without pictures: 100%, no slow passes.",
+  "boot63": "Machine gun, camera and HUD buttons, then quit: the title at 99-101%.",
+  "boot64": "Driving buttons: forward, turbo (R3, gas twice), steer, brake, reverse, tight turn.",
+  "boot65": "6 s: the new keys file loads without warnings."
  },
  "left_out": {
-  "boot51": "The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap)."
+  "boot51": "The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).",
+  "boot62": "The display was on and the user busy in other apps: macOS slowed the runner (4-67%)."
  }
 }

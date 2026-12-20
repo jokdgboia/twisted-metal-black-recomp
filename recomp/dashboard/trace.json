@@ -1,368 +1,431 @@
 {
  "rows": [
   {
-   "run": "boot52",
-   "t": 4.4,
-   "vsync": 120,
+   "run": "boot64",
+   "t": 2.3,
+   "vsync": 100,
+   "speed_pct": 100.3,
+   "vif1_pct": 0
+  },
+  {
+   "run": "boot64",
+   "t": 4.3,
+   "vsync": 221,
+   "speed_pct": 100.0,
+   "vif1_pct": 0
+  },
+  {
+   "run": "boot64",
+   "t": 6.3,
+   "vsync": 341,
    "speed_pct": 100.1,
    "vif1_pct": 0
   },
   {
-   "run": "boot52",
-   "t": 6.4,
-   "vsync": 239,
-   "speed_pct": 100.1,
-   "vif1_pct": 0
-  },
-  {
-   "run": "boot52",
+   "run": "boot64",
    "t": 8.4,
-   "vsync": 360,
-   "speed_pct": 100.1,
+   "vsync": 462,
+   "speed_pct": 100.0,
    "vif1_pct": 0
   },
   {
-   "run": "boot52",
+   "run": "boot64",
    "t": 10.4,
-   "vsync": 480,
-   "speed_pct": 100.0,
-   "vif1_pct": 0
-  },
-  {
-   "run": "boot52",
-   "t": 12.5,
-   "vsync": 600,
-   "speed_pct": 100.0,
-   "vif1_pct": 0
-  },
-  {
-   "run": "boot52",
-   "t": 14.5,
-   "vsync": 720,
+   "vsync": 583,
    "speed_pct": 100.1,
    "vif1_pct": 0
   },
   {
-   "run": "boot52",
-   "t": 16.5,
-   "vsync": 840,
+   "run": "boot64",
+   "t": 12.4,
+   "vsync": 703,
    "speed_pct": 100.1,
    "vif1_pct": 0
   },
   {
-   "run": "boot52",
-   "t": 18.5,
-   "vsync": 960,
-   "speed_pct": 100.0,
-   "vif1_pct": 0
-  },
-  {
-   "run": "boot52",
-   "t": 22.5,
-   "vsync": 1200,
+   "run": "boot64",
+   "t": 14.4,
+   "vsync": 823,
    "speed_pct": 100.1,
    "vif1_pct": 0
   },
   {
-   "run": "boot52",
-   "t": 24.5,
-   "vsync": 1320,
-   "speed_pct": 100.9,
+   "run": "boot64",
+   "t": 16.4,
+   "vsync": 943,
+   "speed_pct": 100.3,
    "vif1_pct": 0
   },
   {
-   "run": "boot52",
-   "t": 26.5,
-   "vsync": 1440,
-   "speed_pct": 100.0,
-   "vif1_pct": 0
-  },
-  {
-   "run": "boot52",
-   "t": 28.5,
-   "vsync": 1560,
+   "run": "boot64",
+   "t": 18.4,
+   "vsync": 1063,
    "speed_pct": 100.0,
    "vif1_pct": 0
   },
   {
-   "run": "boot52",
-   "t": 30.5,
-   "vsync": 1680,
+   "run": "boot64",
+   "t": 20.4,
+   "vsync": 1183,
    "speed_pct": 100.0,
    "vif1_pct": 0
   },
   {
-   "run": "boot52",
-   "t": 32.5,
-   "vsync": 1800,
+   "run": "boot64",
+   "t": 22.4,
+   "vsync": 1303,
+   "speed_pct": 100.2,
+   "vif1_pct": 0
+  },
+  {
+   "run": "boot64",
+   "t": 24.4,
+   "vsync": 1423,
+   "speed_pct": 100.1,
+   "vif1_pct": 0
+  },
+  {
+   "run": "boot64",
+   "t": 26.4,
+   "vsync": 1543,
+   "speed_pct": 100.2,
+   "vif1_pct": 0
+  },
+  {
+   "run": "boot64",
+   "t": 28.4,
+   "vsync": 1663,
    "speed_pct": 100.0,
+   "vif1_pct": 0
+  },
+  {
+   "run": "boot64",
+   "t": 30.4,
+   "vsync": 1784,
+   "speed_pct": 100.2,
    "vif1_pct": 1
   },
   {
-   "run": "boot52",
-   "t": 34.5,
-   "vsync": 1920,
-   "speed_pct": 100.0,
-   "vif1_pct": 1
-  },
-  {
-   "run": "boot52",
-   "t": 36.5,
-   "vsync": 2040,
-   "speed_pct": 100.0,
-   "vif1_pct": 1
-  },
-  {
-   "run": "boot52",
-   "t": 38.5,
-   "vsync": 2160,
-   "speed_pct": 100.0,
-   "vif1_pct": 1
-  },
-  {
-   "run": "boot52",
-   "t": 40.5,
-   "vsync": 2280,
-   "speed_pct": 100.0,
-   "vif1_pct": 1
-  },
-  {
-   "run": "boot52",
-   "t": 42.5,
-   "vsync": 2400,
-   "speed_pct": 100.0,
-   "vif1_pct": 1
-  },
-  {
-   "run": "boot52",
-   "t": 44.5,
-   "vsync": 2521,
+   "run": "boot64",
+   "t": 32.4,
+   "vsync": 1904,
    "speed_pct": 100.1,
    "vif1_pct": 1
   },
   {
-   "run": "boot52",
-   "t": 46.5,
-   "vsync": 2641,
+   "run": "boot64",
+   "t": 34.4,
+   "vsync": 2024,
+   "speed_pct": 100.0,
+   "vif1_pct": 1
+  },
+  {
+   "run": "boot64",
+   "t": 36.4,
+   "vsync": 2144,
+   "speed_pct": 100.0,
+   "vif1_pct": 0
+  },
+  {
+   "run": "boot64",
+   "t": 38.4,
+   "vsync": 2265,
+   "speed_pct": 100.3,
+   "vif1_pct": 1
+  },
+  {
+   "run": "boot64",
+   "t": 40.4,
+   "vsync": 2385,
    "speed_pct": 100.1,
    "vif1_pct": 1
   },
   {
-   "run": "boot52",
+   "run": "boot64",
+   "t": 42.4,
+   "vsync": 2505,
+   "speed_pct": 100.0,
+   "vif1_pct": 1
+  },
+  {
+   "run": "boot64",
+   "t": 44.4,
+   "vsync": 2625,
+   "speed_pct": 100.0,
+   "vif1_pct": 0
+  },
+  {
+   "run": "boot64",
+   "t": 46.4,
+   "vsync": 2745,
+   "speed_pct": 100.1,
+   "vif1_pct": 1
+  },
+  {
+   "run": "boot64",
    "t": 48.5,
-   "vsync": 2761,
-   "speed_pct": 100.1,
-   "vif1_pct": 1
+   "vsync": 2865,
+   "speed_pct": 100.3,
+   "vif1_pct": 2
   },
   {
-   "run": "boot52",
+   "run": "boot64",
    "t": 50.5,
-   "vsync": 2881,
+   "vsync": 2986,
    "speed_pct": 100.0,
    "vif1_pct": 2
   },
   {
-   "run": "boot52",
+   "run": "boot64",
    "t": 52.5,
-   "vsync": 3001,
-   "speed_pct": 100.9,
+   "vsync": 3106,
+   "speed_pct": 100.1,
    "vif1_pct": 2
   },
   {
-   "run": "boot52",
+   "run": "boot64",
    "t": 54.5,
-   "vsync": 3121,
-   "speed_pct": 100.1,
+   "vsync": 3226,
+   "speed_pct": 100.0,
    "vif1_pct": 2
   },
   {
-   "run": "boot52",
+   "run": "boot64",
    "t": 56.5,
-   "vsync": 3241,
+   "vsync": 3346,
    "speed_pct": 100.1,
    "vif1_pct": 2
   },
   {
-   "run": "boot52",
+   "run": "boot64",
    "t": 58.5,
-   "vsync": 3361,
-   "speed_pct": 100.1,
-   "vif1_pct": 2
+   "vsync": 3466,
+   "speed_pct": 100.3,
+   "vif1_pct": 1
   },
   {
-   "run": "boot52",
+   "run": "boot64",
    "t": 60.5,
-   "vsync": 3481,
+   "vsync": 3587,
    "speed_pct": 100.0,
-   "vif1_pct": 1
+   "vif1_pct": 0
   },
   {
-   "run": "boot52",
+   "run": "boot64",
    "t": 62.5,
-   "vsync": 3601,
+   "vsync": 3707,
    "speed_pct": 100.0,
    "vif1_pct": 0
   },
   {
-   "run": "boot52",
+   "run": "boot64",
    "t": 64.5,
-   "vsync": 3721,
-   "speed_pct": 100.1,
+   "vsync": 3827,
+   "speed_pct": 100.3,
    "vif1_pct": 0
   },
   {
-   "run": "boot52",
+   "run": "boot64",
    "t": 66.5,
-   "vsync": 3841,
-   "speed_pct": 100.0,
+   "vsync": 3947,
+   "speed_pct": 100.1,
    "vif1_pct": 0
   },
   {
-   "run": "boot52",
+   "run": "boot64",
    "t": 68.5,
-   "vsync": 3961,
+   "vsync": 4067,
    "speed_pct": 100.1,
    "vif1_pct": 0
   },
   {
-   "run": "boot52",
+   "run": "boot64",
    "t": 70.5,
-   "vsync": 4081,
+   "vsync": 4187,
    "speed_pct": 100.1,
    "vif1_pct": 0
   },
   {
-   "run": "boot52",
+   "run": "boot64",
    "t": 72.5,
-   "vsync": 4201,
+   "vsync": 4307,
    "speed_pct": 100.0,
    "vif1_pct": 0
   },
   {
-   "run": "boot52",
+   "run": "boot64",
    "t": 74.5,
-   "vsync": 4321,
+   "vsync": 4428,
+   "speed_pct": 100.1,
+   "vif1_pct": 1
+  },
+  {
+   "run": "boot64",
+   "t": 76.5,
+   "vsync": 4548,
+   "speed_pct": 100.0,
+   "vif1_pct": 1
+  },
+  {
+   "run": "boot64",
+   "t": 78.5,
+   "vsync": 4669,
+   "speed_pct": 100.3,
+   "vif1_pct": 1
+  },
+  {
+   "run": "boot64",
+   "t": 80.5,
+   "vsync": 4789,
+   "speed_pct": 100.0,
+   "vif1_pct": 29
+  },
+  {
+   "run": "boot64",
+   "t": 82.5,
+   "vsync": 4909,
+   "speed_pct": 100.1,
+   "vif1_pct": 35
+  },
+  {
+   "run": "boot64",
+   "t": 84.5,
+   "vsync": 5030,
+   "speed_pct": 100.2,
+   "vif1_pct": 30
+  },
+  {
+   "run": "boot64",
+   "t": 86.5,
+   "vsync": 5148,
+   "speed_pct": 99.2,
+   "vif1_pct": 13
+  },
+  {
+   "run": "boot64",
+   "t": 88.6,
+   "vsync": 5268,
+   "speed_pct": 99.3,
+   "vif1_pct": 12
+  },
+  {
+   "run": "boot64",
+   "t": 90.6,
+   "vsync": 5387,
+   "speed_pct": 97.6,
+   "vif1_pct": 19
+  },
+  {
+   "run": "boot64",
+   "t": 92.6,
+   "vsync": 5504,
+   "speed_pct": 98.4,
+   "vif1_pct": 32
+  },
+  {
+   "run": "boot64",
+   "t": 94.6,
+   "vsync": 5624,
+   "speed_pct": 97.6,
+   "vif1_pct": 27
+  },
+  {
+   "run": "boot64",
+   "t": 96.6,
+   "vsync": 5741,
+   "speed_pct": 96.7,
+   "vif1_pct": 30
+  },
+  {
+   "run": "boot64",
+   "t": 98.6,
+   "vsync": 5859,
+   "speed_pct": 98.6,
+   "vif1_pct": 28
+  },
+  {
+   "run": "boot64",
+   "t": 100.6,
+   "vsync": 5979,
+   "speed_pct": 101.7,
+   "vif1_pct": 46
+  },
+  {
+   "run": "boot64",
+   "t": 102.6,
+   "vsync": 6100,
+   "speed_pct": 100.2,
+   "vif1_pct": 46
+  },
+  {
+   "run": "boot64",
+   "t": 104.6,
+   "vsync": 6221,
+   "speed_pct": 100.1,
+   "vif1_pct": 46
+  },
+  {
+   "run": "boot64",
+   "t": 106.6,
+   "vsync": 6342,
+   "speed_pct": 100.1,
+   "vif1_pct": 43
+  },
+  {
+   "run": "boot64",
+   "t": 108.6,
+   "vsync": 6462,
    "speed_pct": 100.1,
    "vif1_pct": 0
   },
   {
-   "run": "boot52",
-   "t": 76.5,
-   "vsync": 4441,
+   "run": "boot64",
+   "t": 110.6,
+   "vsync": 6583,
+   "speed_pct": 99.2,
+   "vif1_pct": 1
+  },
+  {
+   "run": "boot64",
+   "t": 112.6,
+   "vsync": 6700,
+   "speed_pct": 98.4,
+   "vif1_pct": 0
+  },
+  {
+   "run": "boot64",
+   "t": 114.6,
+   "vsync": 6822,
+   "speed_pct": 102.5,
+   "vif1_pct": 0
+  },
+  {
+   "run": "boot64",
+   "t": 116.6,
+   "vsync": 6944,
+   "speed_pct": 100.3,
+   "vif1_pct": 0
+  },
+  {
+   "run": "boot64",
+   "t": 118.6,
+   "vsync": 7064,
    "speed_pct": 100.0,
    "vif1_pct": 1
   },
   {
-   "run": "boot52",
-   "t": 78.5,
-   "vsync": 4561,
-   "speed_pct": 100.0,
+   "run": "boot64",
+   "t": 120.6,
+   "vsync": 7184,
+   "speed_pct": 100.1,
    "vif1_pct": 1
   },
   {
-   "run": "boot52",
-   "t": 80.5,
-   "vsync": 4681,
-   "speed_pct": 100.0,
-   "vif1_pct": 1
-  },
-  {
-   "run": "boot52",
-   "t": 82.5,
-   "vsync": 4801,
-   "speed_pct": 100.0,
-   "vif1_pct": 48
-  },
-  {
-   "run": "boot52",
-   "t": 84.5,
-   "vsync": 4921,
+   "run": "boot64",
+   "t": 122.6,
+   "vsync": 7304,
    "speed_pct": 100.1,
-   "vif1_pct": 65
-  },
-  {
-   "run": "boot52",
-   "t": 86.5,
-   "vsync": 5041,
-   "speed_pct": 100.9,
-   "vif1_pct": 65
-  },
-  {
-   "run": "boot52",
-   "t": 88.5,
-   "vsync": 5162,
-   "speed_pct": 100.1,
-   "vif1_pct": 64
-  },
-  {
-   "run": "boot52",
-   "t": 90.5,
-   "vsync": 5282,
-   "speed_pct": 100.1,
-   "vif1_pct": 60
-  },
-  {
-   "run": "boot52",
-   "t": 92.5,
-   "vsync": 5402,
-   "speed_pct": 100.1,
-   "vif1_pct": 58
-  },
-  {
-   "run": "boot52",
-   "t": 94.5,
-   "vsync": 5522,
-   "speed_pct": 100.1,
-   "vif1_pct": 54
-  },
-  {
-   "run": "boot52",
-   "t": 96.5,
-   "vsync": 5642,
-   "speed_pct": 100.1,
-   "vif1_pct": 44
-  },
-  {
-   "run": "boot52",
-   "t": 98.5,
-   "vsync": 5762,
-   "speed_pct": 100.1,
-   "vif1_pct": 51
-  },
-  {
-   "run": "boot52",
-   "t": 100.5,
-   "vsync": 5882,
-   "speed_pct": 100.1,
-   "vif1_pct": 48
-  },
-  {
-   "run": "boot52",
-   "t": 102.5,
-   "vsync": 6002,
-   "speed_pct": 100.0,
-   "vif1_pct": 41
-  },
-  {
-   "run": "boot52",
-   "t": 104.5,
-   "vsync": 6122,
-   "speed_pct": 100.1,
-   "vif1_pct": 45
-  },
-  {
-   "run": "boot52",
-   "t": 106.5,
-   "vsync": 6242,
-   "speed_pct": 100.1,
-   "vif1_pct": 45
-  },
-  {
-   "run": "boot52",
-   "t": 108.5,
-   "vsync": 6362,
-   "speed_pct": 100.0,
-   "vif1_pct": 38
+   "vif1_pct": 0
   }
  ],
  "meta": [
@@ -378,11 +441,11 @@
   },
   {
    "label": "Left out",
-   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap)."
+   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%)."
   },
   {
    "label": "Generated",
-   "value": "2026-12-20T11:26:37Z"
+   "value": "2026-12-20T12:40:13Z"
   }
  ]
 }

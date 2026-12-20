@@ -19,7 +19,7 @@
    "layer": "Menus",
    "status": "done",
    "when": "2026-12-19",
-   "detail": "Title menu at full speed about 30 s after start; menu text, both display circuits and the menu layer's field-by-field drawing fixed. The pad goes ONE PLAYER, Story, Junkyard Dog."
+   "detail": "Title menu at full speed about 30 s after start; menu text, both display circuits and the menu layer's field-by-field drawing fixed. The pad goes ONE PLAYER, Story, Junkyard Dog. After a match the menus had dropped to 14%: fixed (one upload per movie picture)."
   },
   {
    "order": 4,
@@ -40,7 +40,7 @@
    "layer": "A match at full speed",
    "status": "done",
    "when": "2026-12-20",
-   "detail": "100% in the default view at 4x resolution after translating the VU1 programs and four engine fixes; heavy fights dip to 84-96%, the rear view to 67-100%."
+   "detail": "100% in the default view at 4x resolution after translating the VU1 programs and four engine fixes; heavy fights dip to 84-96%, the rear view to 67-100%. Every control checked; the keyboard layout follows the game's own."
   },
   {
    "order": 7,
@@ -70,11 +70,11 @@
   },
   {
    "label": "Left out",
-   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap)."
+   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%)."
   },
   {
    "label": "Generated",
-   "value": "2026-12-20T11:26:37Z"
+   "value": "2026-12-20T12:40:13Z"
   }
  ]
 }

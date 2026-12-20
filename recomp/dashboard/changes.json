@@ -1,6 +1,26 @@
 {
  "rows": [
   {
+   "when": "2026-12-20T13:50+01:00",
+   "where": "game repo",
+   "what": "Keyboard layout made from the game's own controls (fire on F/K, machine gun on SPACE/J, window keys moved to 7 8 9 0); notes on the menu slowdown and the controls."
+  },
+  {
+   "when": "2026-12-20T13:38+01:00",
+   "where": "play copy",
+   "what": "Updated to engine 2722b35: the menus after a match at full speed."
+  },
+  {
+   "when": "2026-12-20T13:38+01:00",
+   "where": "engine main",
+   "what": "PS2X_AUTOPRESS takes L3 and R3, the sticks pushed in (29bded7): the turbo button can be tested."
+  },
+  {
+   "when": "2026-12-20T13:34+01:00",
+   "where": "engine main",
+   "what": "The GPU redraw sends a frame buffer's edge-to-edge uploads together (3408350): the menus after a match back from 14% to full speed."
+  },
+  {
    "when": "2026-12-20T12:27+01:00",
    "where": "game repo",
    "what": "Notes: the menu crash and its fix; the movie-ending change set aside; play copy updated to engine 1cf7088."
@@ -89,11 +109,11 @@
   },
   {
    "label": "Left out",
-   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap)."
+   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%)."
   },
   {
    "label": "Generated",
-   "value": "2026-12-20T11:26:37Z"
+   "value": "2026-12-20T12:40:13Z"
   }
  ]
 }

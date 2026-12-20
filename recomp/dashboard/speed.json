@@ -688,6 +688,136 @@
    "drawing": "GPU only",
    "rear_view": false,
    "note": "Car select stress test, crash fix only: 54 car changes, no error, full speed."
+  },
+  {
+   "run": "boot55",
+   "at": "2026-12-20T12:06:53Z",
+   "phase": "boot, menus and movies",
+   "speed_pct": 100.1,
+   "low_pct": 99.3,
+   "windows": 27,
+   "seconds": 56,
+   "last_vsync": 3354,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "Options screen: X on CONTROLS applies the options and leaves."
+  },
+  {
+   "run": "boot56",
+   "at": "2026-12-20T12:08:10Z",
+   "phase": "boot, menus and movies",
+   "speed_pct": 100.1,
+   "low_pct": 100.0,
+   "windows": 29,
+   "seconds": 60,
+   "last_vsync": 3584,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "Options screen: the control presets, changed with L/R."
+  },
+  {
+   "run": "boot57",
+   "at": "2026-12-20T12:12:47Z",
+   "phase": "match",
+   "speed_pct": 93.5,
+   "low_pct": 68.4,
+   "windows": 23,
+   "seconds": 127,
+   "last_vsync": 7291,
+   "drawing": "GPU only",
+   "rear_view": true,
+   "note": "Every button in a match (its pictures were the CPU's stale ones)."
+  },
+  {
+   "run": "boot58",
+   "at": "2026-12-20T12:15:14Z",
+   "phase": "match",
+   "speed_pct": 99.2,
+   "low_pct": 80.9,
+   "windows": 23,
+   "seconds": 127,
+   "last_vsync": 7481,
+   "drawing": "GPU only",
+   "rear_view": true,
+   "note": "Every button in a match, window pictures: fire, weapon select, rear view, pause work."
+  },
+  {
+   "run": "boot59",
+   "at": "2026-12-20T12:17:35Z",
+   "phase": "match",
+   "speed_pct": 99.2,
+   "low_pct": 85.9,
+   "windows": 17,
+   "seconds": 115,
+   "last_vsync": 6792,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "Quit from a match: NO is the default answer, so it went back to the match."
+  },
+  {
+   "run": "boot60",
+   "at": "2026-12-20T12:19:45Z",
+   "phase": "match",
+   "speed_pct": 99.8,
+   "low_pct": 66.2,
+   "windows": 18,
+   "seconds": 117,
+   "last_vsync": 6758,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "Quit to the title with the first upload fix: one picture split across two passes (the 66% low)."
+  },
+  {
+   "run": "boot61",
+   "at": "2026-12-20T12:21:45Z",
+   "phase": "match",
+   "speed_pct": 100.1,
+   "low_pct": 99.9,
+   "windows": 8,
+   "seconds": 99,
+   "last_vsync": 5847,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "Pause menu without pictures: 100%, no slow passes."
+  },
+  {
+   "run": "boot63",
+   "at": "2026-12-20T12:30:20Z",
+   "phase": "match",
+   "speed_pct": 99.2,
+   "low_pct": 91.7,
+   "windows": 15,
+   "seconds": 111,
+   "last_vsync": 6569,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "Machine gun, camera and HUD buttons, then quit: the title at 99-101%."
+  },
+  {
+   "run": "boot64",
+   "at": "2026-12-20T12:37:50Z",
+   "phase": "match",
+   "speed_pct": 100.1,
+   "low_pct": 96.7,
+   "windows": 21,
+   "seconds": 123,
+   "last_vsync": 7304,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "Driving buttons: forward, turbo (R3, gas twice), steer, brake, reverse, tight turn."
+  },
+  {
+   "run": "boot65",
+   "at": "2026-12-20T12:38:35Z",
+   "phase": "boot, menus and movies",
+   "speed_pct": 100.8,
+   "low_pct": 100.8,
+   "windows": 1,
+   "seconds": 4,
+   "last_vsync": 223,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "6 s: the new keys file loads without warnings."
   }
  ],
  "meta": [
@@ -703,11 +833,11 @@
   },
   {
    "label": "Left out",
-   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap)."
+   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%)."
   },
   {
    "label": "Generated",
-   "value": "2026-12-20T11:26:37Z"
+   "value": "2026-12-20T12:40:13Z"
   }
  ]
 }
