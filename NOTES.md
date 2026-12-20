@@ -5,6 +5,13 @@ to the fork's `main` (as a fix) and get a line here.
 
 ## Status
 
+- 2026-12-20: **a match is playable at full speed.** The first story match (Junkyard
+  Dog, level 1) runs at 100% in the default view, at 4x resolution through the GPU
+  redraw, with the CPU drawing only what the game reads back. Heavy moments (a
+  fight close by) dip to 84-96%; with the rear view on (Triangle) 67-100%. The
+  limit there is VU1 work on the DMA worker. Took: translating the VU1 programs,
+  held DMAC interrupts, three GPU-only fixes and a GPU blend fix (items 10-13).
+  Sound plays (not listened to yet); saves untested. Next: sound, saves.
 - 2026-12-20: **a match runs in 3D, but at 20% speed.** Scripted presses go ONE
   PLAYER → Story → Junkyard Dog → the story movie (skipped with X) → the level intro
   (the driver's story card, level 1 of 8, Zorko Bros. Scrap & Salvage) → the match:
@@ -86,6 +93,60 @@ In the order they came up (NEW_GAME.md section 5: first picture, menus, movies, 
    never let it run. On a PS2, libkernl's `InitThread` (called from crt0) ends with
    `ChangeThreadPriority(GetThreadId(), 1)`; the engine's stand-in skipped that.
    Fix (main, 2268c10): `InitThread` puts the main thread at priority 1.
+10. **The match ran at 20-36%.** The game thread waited 98% of the time in
+    `particleDraw` → `sceGsSyncPath` for the DMA worker, which spent 75% in the VU1
+    interpreter (about 1M instruction pairs per frame). Fix: the VU1 programs are
+    translated ahead of time, as for Manhunt (RECOMP_LEARNINGS section on VU1). TMB
+    uses only 2 micro-memory images with 68 entry points: 364 blocks, 3,462 pairs,
+    one block refused (D/T bit). Checked with `PS2X_VU1AOT_CHECK=16`: 20.7 million
+    blocks compared, no difference. The translation is game content and stays out
+    of git: to rebuild it, run with `PS2X_VU1CAPTURE=recomp/vu1capture` through the
+    menus and a match, then `python3 tools/vu1_aot.py recomp/vu1capture
+    PS2Recomp/ps2xRuntime/src/lib/vu/aot` and build. (A recipe, as Manhunt has
+    with `tools/vu1_recipe.py`, would rebuild it without playing: a list of
+    addresses and hashes, so it needs the user's OK before it is committed.)
+11. **With VU1 translated, the match froze within seconds** (pc 0x1e99f0, in
+    `particleDraw`, waiting for two flags). `hier` turns the VIF1 DMA interrupt off
+    (`DisableDmac(1)`), kicks VIF1 DMA, and at the end turns it back on; the handler
+    (`hierDmaHandler`) sends the queued chains and clears the flags. Faster VU1 made
+    the transfer finish while the interrupt was off, and the engine dropped it. On a
+    PS2 the channel's status bit stays set and the interrupt comes as soon as it is
+    enabled again. Fix (main, 6282b05): such interrupts are held and delivered on
+    `EnableDmac` (`PS2X_DMAC_HELD=0`: the old behaviour).
+    Related, not fixed: the recompiler translates every `bc0f`/`bc0t` (branch on
+    CPCOND0, which follows the DMA channels' status) as never/always taken. TMB uses
+    them in `hierTraverseAsm`, `hierCheckVifComplete`, `hierWaitForVif1` and libdma's
+    wait loops; it works because the code also checks the status registers.
+12. **Then 33-68%: GPU-only drawing kept stopping.** At 4x the CPU only draws what
+    the game reads back (NEW_GAME.md, GPU-only drawing); three reads stopped that
+    for the rest of the session (`PS2X_GPUONLY_DEBUG=1` names the pages and their
+    writer, `=2` only logs):
+    - T8H textures (256x128 at tbp 512 and others) live in the unused top byte of
+      the 24-bit depth buffer and frame buffers, which the GPU "drew". Z24 and CT24
+      never write that byte.
+    - The lens flares: `particleLensFlareTestZbuffer` projects each light to the
+      screen and reads 4x4 depth values there with `sceGsExecStoreImage` (Z32, from
+      (x-2, y)) to see whether something hides it.
+    - A texture slot drawn from just before its upload arrived, over pages the
+      level intro's screen (fbp 371, 640x448) used 20 s before: leftover pixels, on
+      a PS2 too.
+    Fix (main, c2bc569): top-byte pages tracked apart; small reads open "read-back
+    windows" where the CPU keeps drawing every primitive clipped to a 48-pixel
+    margin around the read, so the next reads there are exact (the first one reads
+    the depth clear: the flare shows for one frame); textures over pages the GPU
+    last drew over 2 s ago read as left over. Result: 100% in the default view.
+13. **White patches on the ground and over the rear view** (the GPU picture only;
+    the CPU picture of the same frame was right). Found with `PS2X_FRAMEDUMP=v5000`
+    (new: by vsync) and window shots at the same vsync: a 48-triangle mesh in front
+    of the car with a T8 32x32 texture, blended (Cd - 0) * As + Cd: the headlight
+    pool, which brightens the ground. The GPU redraw cannot express a factor above
+    1 and drew it unblended. Fix (main, bde838a): the shader outputs the factor as
+    the colour and GL blends Cs * Cd + Cd.
+
+Measuring: run with the display asleep, as `tools/run_boot.py` assumes. With the
+display on and the runner's window behind another app (a video playing), macOS slows
+the runner down (App Nap: boot51 ran the match at 9%, the game thread "busy" but
+getting little CPU), and the window may show up on the screen in use.
 
 How these were found: `PS2X_FRAMEDUMP` (every draw of one frame), `PS2X_PROBE`
 (what covers one pixel), the new `PS2X_SHOT_CIRCUITS` (each circuit and its alpha),
@@ -108,6 +169,21 @@ main thread now shares priority 1 with the threads the game creates (and the
 engine's time slices between equal priorities). Worth a full Manhunt re-test;
 `PS2X_MAIN_PRIORITY0=1` gives the old behaviour to compare.
 
+`6282b05` (2026-12-20): a DMAC interrupt that arrives while its channel's handler is
+off (`DisableDmac`) is delivered on `EnableDmac`, if the status bit is still set.
+Manhunt: re-test scenes with heavy VIF1 traffic; `PS2X_DMAC_HELD=0` compares.
+
+`bde838a` (2026-12-20): the GPU redraw blends (Cd - 0) * C + Cd (C = As or FIX)
+instead of drawing such primitives unblended. Any blend still drawn unblended is now
+named once in the log (`[hires] blend A=.. B=.. C=.. D=.. drawn unblended`): worth a
+look in Manhunt's log.
+
+`c2bc569` (2026-12-20): GPU-only drawing stops less: top bytes of CT24/Z24 pages,
+read-back windows for reads of up to 32x32 pixels (`PS2X_READBACK_WINDOWS=0` turns
+them off), textures over pages the GPU last drew over 2 s ago. Also
+`PS2X_FRAMEDUMP=v<n>`. Manhunt never stopped GPU-only drawing, so little should
+change; its frame reads (`sceGsExecStoreImage`) now keep GPU-only on when small.
+
 ## New test switches
 
 - `PS2X_SHOT_CIRCUITS=1` (with `PS2X_SHOT_VSYNC`): `_c1/_c2.png` and `_c1a/_c2a.png`
@@ -117,6 +193,14 @@ engine's time slices between equal priorities). Worth a full Manhunt re-test;
 - `PS2X_MPEG_ES_DUMP=file`: the video stream given to the MPEG decoder.
 - `PS2X_TMB_NOWHEEL=0`: let the game talk to the (absent) wheel driver.
 - `PS2X_MAIN_PRIORITY0=1`: keep the main thread at priority 0 (before 2268c10).
+- `PS2X_DMAC_HELD=0`: drop DMAC interrupts that arrive while disabled (before 6282b05).
+- `PS2X_READBACK_WINDOWS=0`: small reads of GPU-only pixels stop GPU-only drawing
+  (before c2bc569).
+- `PS2X_FRAMEDUMP=v<n>`: the frame dump from emulated vsync n, for 6 vsyncs.
+- Standard route to the first match (vsync-based, the same in every run):
+  `PS2X_AUTOPRESS="v2000:X,v2600:X,v3400:X,v4200:X"` (ONE PLAYER, Story, Junkyard
+  Dog, skip the story movie); the match starts at about vsync 4780. Add
+  `v4800:X:900` (accelerate), `v5300:T:20` (rear view), R1 (fire) and stick moves.
 
 ## Reference: the Windows recomp
 
