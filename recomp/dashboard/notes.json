@@ -41,7 +41,7 @@
    "layer": "Sound",
    "status": "working",
    "when": "2026-12-20",
-   "detail": "Menus, match and now the movies play sound; the movie sound matches the files bit for bit while the game feeds it. Left: the last half second of each movie repeats a short loop (fix in test), and the match mix clips on about 0.3% of samples (finding out why). Nobody has listened yet."
+   "detail": "Menus, match and movies play sound; the movie sound matches the files while the game feeds it. The player heard problems: the end of each movie repeated its last 128 ms (fixed: the sound is sent on while the last pictures play) and the chip had no reverb, which the game turns on in matches (added). The clipping in heavy fights is the game's own mix. Left: gaps only when a heavy fight drops below full speed."
   },
   {
    "layer": "Saves",
@@ -51,39 +51,34 @@
   }
  ],
  "current": {
-  "task": "Fixes from the play sessions; then movie endings, the match mix, saves",
-  "why": "The user played twice: a crash on the car select screen, then slow menus after a match and no way to shoot from the keyboard. All three fixed and in the play copy (engine 2722b35); the earlier sound work continues.",
-  "updated": "2026-12-20T13:50+01:00",
+  "task": "Sound fixes from the player's report; then saves",
+  "why": "The player reported \"some issues, especially with the sound\". Recordings of the sound chip's output, compared with the movie files, found the movie-end stutter; a report of what the sound driver uses found the missing reverb. Both fixed and in the play copy (engine d6a23d3).",
+  "updated": "2026-12-20T15:05+01:00",
   "steps": [
    {
-    "step": "Menus after a match at 14% speed",
+    "step": "Movie endings: no repeating loop at the end",
     "status": "done",
-    "detail": "The title movie behind the menus arrives as 920 blocks of 16x16 pixels; after a match the GPU redraw sent each block to the GPU on its own (~230 ms a picture). Now one upload a picture (engine main 3408350). boot63: the title after quitting a match at 99-101%."
+    "detail": "The player stops sending sound once the whole file is demultiplexed and waits for the last pictures, so the IOP replayed its last 128 ms for most of a second. A game hook now sends the sound on during that wait (game branch d74172c). The logo and the intro play their sound to the end (boot69, boot71)."
    },
    {
-    "step": "Keyboard controls (\"can't shoot\")",
+    "step": "Reverb in the sound chip",
     "status": "done",
-    "detail": "Fire was on the Shift keys (the engine's defaults, made for Manhunt). New layout after the game's own CLASSIC controls: machine gun SPACE/J, fire weapon F/K, weapons Q/E, drive WASD or arrows, gas Z, turbo B, brake C, rear view V/R, pause ESC/P. Every PS2 button checked in a match (boot58, boot63, boot64)."
+    "detail": "The game turns reverb on for nearly every sound in its matches (libsd's Studio Medium preset); the chip emulation had none. Added the PS1/PS2 reverb with the hardware's 24 kHz filter (engine main 3402909). Stable in a model, plausible in the menus' recording, full speed in the match (boot72)."
    },
    {
-    "step": "Crash on the car select screen (\"EE invocation stack space exhausted\")",
+    "step": "Sound recording and driver report",
     "status": "done",
-    "detail": "Each car's movie made a new thread, and each took one of 16 handler stacks for good. Deleted threads now give theirs back (engine main c991e23). 54 car changes in boot54: no error. In the play copy (engine 1cf7088)."
+    "detail": "PS2X_SPU2_WAV records the chip's mix; [spu2:uses] shows what the driver turns on (engine main 6eec6fd)."
    },
    {
-    "step": "Movie sound through the SPU2's auto-DMA",
+    "step": "Loud match mix: why it clips",
     "status": "done",
-    "detail": "Engine main 5a3bdad. Bit-exact against the movie files while the game feeds it (boot52). In the play copy."
+    "detail": "The game's own mix: full master volumes and the chip's routing give the same level; the Windows recomp clips as much. Left as on the PS2."
    },
    {
-    "step": "Movie endings: no repeating loop in the last half second",
-    "status": "working",
-    "detail": "Taking a CD sector at a time fixed the timing but hung the car select screen when a clip was cut short (the game ends a movie early with a code the stand-in never sees). Set aside; needs the stand-in to end a movie the game flushes."
-   },
-   {
-    "step": "Loud match mix: which voices clip",
-    "status": "working",
-    "detail": "0.3-0.4% of samples past full scale, up to 1.7x. A report of the voices behind it is built (set aside until a match run)."
+    "step": "A story movie played to its end",
+    "status": "to do",
+    "detail": "Same path as the logo and intro; a run was too slow to reach the end while the Mac was busy."
    },
    {
     "step": "Saves: settings first, then a story save, then loading",
@@ -93,11 +88,31 @@
    {
     "step": "Heavy fights: VU1 work on the DMA worker",
     "status": "later",
-    "detail": "The worker is about 82% busy with the rear view on: VU1 code 52%, VIF unpack 12%, GIF 9%."
+    "detail": "The worker is about 82% busy with the rear view on: VU1 code 52%, VIF unpack 12%, GIF 9%. Below full speed the sound gaps and wobbles."
    }
   ]
  },
  "changes": [
+  {
+   "when": "2026-12-20T14:58+01:00",
+   "where": "play copy",
+   "what": "Updated to engine d6a23d3: movie endings without the stutter, reverb."
+  },
+  {
+   "when": "2026-12-20T14:55+01:00",
+   "where": "engine main",
+   "what": "3402909: the sound chip's reverb (the PS1/PS2 algorithm with the hardware's 24 kHz filter)."
+  },
+  {
+   "when": "2026-12-20T14:42+01:00",
+   "where": "engine game branch",
+   "what": "d74172c: a movie's sound is sent on while its last pictures play (no more repeat at the end)."
+  },
+  {
+   "when": "2026-12-20T14:41+01:00",
+   "where": "engine main",
+   "what": "6eec6fd: PS2X_SPU2_WAV records the sound chip's mix; [spu2:uses] reports what the driver turns on."
+  },
   {
    "when": "2026-12-20T13:50+01:00",
    "where": "game repo",
@@ -209,10 +224,18 @@
   "boot61": "Pause menu without pictures: 100%, no slow passes.",
   "boot63": "Machine gun, camera and HUD buttons, then quit: the title at 99-101%.",
   "boot64": "Driving buttons: forward, turbo (R3, gas twice), steer, brake, reverse, tight turn.",
-  "boot65": "6 s: the new keys file loads without warnings."
+  "boot65": "6 s: the new keys file loads without warnings.",
+  "boot66": "185 s with the sound recorded: the movie-end loop found (logo exact to 7.19 s, then 128 ms again and again).",
+  "boot67": "First movie-end hook (readMpeg's wait): never called; the movies go through the per-frame player.",
+  "boot69": "Hook on the per-frame player's wait: the logo and intro sound play to their end.",
+  "boot71": "Route to a match with the hook: full speed, no sound gaps, the logo ends clean.",
+  "boot72": "Route to a match with reverb: Studio Medium preset logged, full speed."
  },
  "left_out": {
   "boot51": "The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).",
-  "boot62": "The display was on and the user busy in other apps: macOS slowed the runner (4-67%)."
+  "boot62": "The display was on and the user busy in other apps: macOS slowed the runner (4-67%).",
+  "boot68": "A trace run that showed the hook was not called (same cause as boot67).",
+  "boot70": "The Mac was busy (load average 36): 15-90% speed.",
+  "boot73": "The Mac was busy again: the story movie did not reach its end in 170 s."
  }
 }

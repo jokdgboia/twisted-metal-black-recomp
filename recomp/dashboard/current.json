@@ -2,75 +2,66 @@
  "rows": [
   {
    "order": 1,
-   "step": "Menus after a match at 14% speed",
+   "step": "Movie endings: no repeating loop at the end",
    "status": "done",
-   "detail": "The title movie behind the menus arrives as 920 blocks of 16x16 pixels; after a match the GPU redraw sent each block to the GPU on its own (~230 ms a picture). Now one upload a picture (engine main 3408350). boot63: the title after quitting a match at 99-101%.",
-   "task": "Fixes from the play sessions; then movie endings, the match mix, saves",
-   "why": "The user played twice: a crash on the car select screen, then slow menus after a match and no way to shoot from the keyboard. All three fixed and in the play copy (engine 2722b35); the earlier sound work continues.",
-   "updated": "2026-12-20T13:50+01:00"
+   "detail": "The player stops sending sound once the whole file is demultiplexed and waits for the last pictures, so the IOP replayed its last 128 ms for most of a second. A game hook now sends the sound on during that wait (game branch d74172c). The logo and the intro play their sound to the end (boot69, boot71).",
+   "task": "Sound fixes from the player's report; then saves",
+   "why": "The player reported \"some issues, especially with the sound\". Recordings of the sound chip's output, compared with the movie files, found the movie-end stutter; a report of what the sound driver uses found the missing reverb. Both fixed and in the play copy (engine d6a23d3).",
+   "updated": "2026-12-20T15:05+01:00"
   },
   {
    "order": 2,
-   "step": "Keyboard controls (\"can't shoot\")",
+   "step": "Reverb in the sound chip",
    "status": "done",
-   "detail": "Fire was on the Shift keys (the engine's defaults, made for Manhunt). New layout after the game's own CLASSIC controls: machine gun SPACE/J, fire weapon F/K, weapons Q/E, drive WASD or arrows, gas Z, turbo B, brake C, rear view V/R, pause ESC/P. Every PS2 button checked in a match (boot58, boot63, boot64).",
-   "task": "Fixes from the play sessions; then movie endings, the match mix, saves",
-   "why": "The user played twice: a crash on the car select screen, then slow menus after a match and no way to shoot from the keyboard. All three fixed and in the play copy (engine 2722b35); the earlier sound work continues.",
-   "updated": "2026-12-20T13:50+01:00"
+   "detail": "The game turns reverb on for nearly every sound in its matches (libsd's Studio Medium preset); the chip emulation had none. Added the PS1/PS2 reverb with the hardware's 24 kHz filter (engine main 3402909). Stable in a model, plausible in the menus' recording, full speed in the match (boot72).",
+   "task": "Sound fixes from the player's report; then saves",
+   "why": "The player reported \"some issues, especially with the sound\". Recordings of the sound chip's output, compared with the movie files, found the movie-end stutter; a report of what the sound driver uses found the missing reverb. Both fixed and in the play copy (engine d6a23d3).",
+   "updated": "2026-12-20T15:05+01:00"
   },
   {
    "order": 3,
-   "step": "Crash on the car select screen (\"EE invocation stack space exhausted\")",
+   "step": "Sound recording and driver report",
    "status": "done",
-   "detail": "Each car's movie made a new thread, and each took one of 16 handler stacks for good. Deleted threads now give theirs back (engine main c991e23). 54 car changes in boot54: no error. In the play copy (engine 1cf7088).",
-   "task": "Fixes from the play sessions; then movie endings, the match mix, saves",
-   "why": "The user played twice: a crash on the car select screen, then slow menus after a match and no way to shoot from the keyboard. All three fixed and in the play copy (engine 2722b35); the earlier sound work continues.",
-   "updated": "2026-12-20T13:50+01:00"
+   "detail": "PS2X_SPU2_WAV records the chip's mix; [spu2:uses] shows what the driver turns on (engine main 6eec6fd).",
+   "task": "Sound fixes from the player's report; then saves",
+   "why": "The player reported \"some issues, especially with the sound\". Recordings of the sound chip's output, compared with the movie files, found the movie-end stutter; a report of what the sound driver uses found the missing reverb. Both fixed and in the play copy (engine d6a23d3).",
+   "updated": "2026-12-20T15:05+01:00"
   },
   {
    "order": 4,
-   "step": "Movie sound through the SPU2's auto-DMA",
+   "step": "Loud match mix: why it clips",
    "status": "done",
-   "detail": "Engine main 5a3bdad. Bit-exact against the movie files while the game feeds it (boot52). In the play copy.",
-   "task": "Fixes from the play sessions; then movie endings, the match mix, saves",
-   "why": "The user played twice: a crash on the car select screen, then slow menus after a match and no way to shoot from the keyboard. All three fixed and in the play copy (engine 2722b35); the earlier sound work continues.",
-   "updated": "2026-12-20T13:50+01:00"
+   "detail": "The game's own mix: full master volumes and the chip's routing give the same level; the Windows recomp clips as much. Left as on the PS2.",
+   "task": "Sound fixes from the player's report; then saves",
+   "why": "The player reported \"some issues, especially with the sound\". Recordings of the sound chip's output, compared with the movie files, found the movie-end stutter; a report of what the sound driver uses found the missing reverb. Both fixed and in the play copy (engine d6a23d3).",
+   "updated": "2026-12-20T15:05+01:00"
   },
   {
    "order": 5,
-   "step": "Movie endings: no repeating loop in the last half second",
-   "status": "working",
-   "detail": "Taking a CD sector at a time fixed the timing but hung the car select screen when a clip was cut short (the game ends a movie early with a code the stand-in never sees). Set aside; needs the stand-in to end a movie the game flushes.",
-   "task": "Fixes from the play sessions; then movie endings, the match mix, saves",
-   "why": "The user played twice: a crash on the car select screen, then slow menus after a match and no way to shoot from the keyboard. All three fixed and in the play copy (engine 2722b35); the earlier sound work continues.",
-   "updated": "2026-12-20T13:50+01:00"
+   "step": "A story movie played to its end",
+   "status": "to do",
+   "detail": "Same path as the logo and intro; a run was too slow to reach the end while the Mac was busy.",
+   "task": "Sound fixes from the player's report; then saves",
+   "why": "The player reported \"some issues, especially with the sound\". Recordings of the sound chip's output, compared with the movie files, found the movie-end stutter; a report of what the sound driver uses found the missing reverb. Both fixed and in the play copy (engine d6a23d3).",
+   "updated": "2026-12-20T15:05+01:00"
   },
   {
    "order": 6,
-   "step": "Loud match mix: which voices clip",
-   "status": "working",
-   "detail": "0.3-0.4% of samples past full scale, up to 1.7x. A report of the voices behind it is built (set aside until a match run).",
-   "task": "Fixes from the play sessions; then movie endings, the match mix, saves",
-   "why": "The user played twice: a crash on the car select screen, then slow menus after a match and no way to shoot from the keyboard. All three fixed and in the play copy (engine 2722b35); the earlier sound work continues.",
-   "updated": "2026-12-20T13:50+01:00"
-  },
-  {
-   "order": 7,
    "step": "Saves: settings first, then a story save, then loading",
    "status": "to do",
    "detail": "On a copy of the memory card, never the user's own.",
-   "task": "Fixes from the play sessions; then movie endings, the match mix, saves",
-   "why": "The user played twice: a crash on the car select screen, then slow menus after a match and no way to shoot from the keyboard. All three fixed and in the play copy (engine 2722b35); the earlier sound work continues.",
-   "updated": "2026-12-20T13:50+01:00"
+   "task": "Sound fixes from the player's report; then saves",
+   "why": "The player reported \"some issues, especially with the sound\". Recordings of the sound chip's output, compared with the movie files, found the movie-end stutter; a report of what the sound driver uses found the missing reverb. Both fixed and in the play copy (engine d6a23d3).",
+   "updated": "2026-12-20T15:05+01:00"
   },
   {
-   "order": 8,
+   "order": 7,
    "step": "Heavy fights: VU1 work on the DMA worker",
    "status": "later",
-   "detail": "The worker is about 82% busy with the rear view on: VU1 code 52%, VIF unpack 12%, GIF 9%.",
-   "task": "Fixes from the play sessions; then movie endings, the match mix, saves",
-   "why": "The user played twice: a crash on the car select screen, then slow menus after a match and no way to shoot from the keyboard. All three fixed and in the play copy (engine 2722b35); the earlier sound work continues.",
-   "updated": "2026-12-20T13:50+01:00"
+   "detail": "The worker is about 82% busy with the rear view on: VU1 code 52%, VIF unpack 12%, GIF 9%. Below full speed the sound gaps and wobbles.",
+   "task": "Sound fixes from the player's report; then saves",
+   "why": "The player reported \"some issues, especially with the sound\". Recordings of the sound chip's output, compared with the movie files, found the movie-end stutter; a report of what the sound driver uses found the missing reverb. Both fixed and in the play copy (engine d6a23d3).",
+   "updated": "2026-12-20T15:05+01:00"
   }
  ],
  "meta": [
@@ -86,11 +77,11 @@
   },
   {
    "label": "Left out",
-   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%)."
+   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%).; boot68: A trace run that showed the hook was not called (same cause as boot67).; boot70: The Mac was busy (load average 36): 15-90% speed.; boot73: The Mac was busy again: the story movie did not reach its end in 170 s."
   },
   {
    "label": "Generated",
-   "value": "2026-12-20T12:40:13Z"
+   "value": "2026-12-20T13:59:35Z"
   }
  ]
 }

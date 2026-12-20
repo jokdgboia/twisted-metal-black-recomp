@@ -818,6 +818,71 @@
    "drawing": "GPU only",
    "rear_view": false,
    "note": "6 s: the new keys file loads without warnings."
+  },
+  {
+   "run": "boot66",
+   "at": "2026-12-20T13:02:15Z",
+   "phase": "match",
+   "speed_pct": 100.1,
+   "low_pct": 97.6,
+   "windows": 50,
+   "seconds": 183,
+   "last_vsync": 10847,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "185 s with the sound recorded: the movie-end loop found (logo exact to 7.19 s, then 128 ms again and again)."
+  },
+  {
+   "run": "boot67",
+   "at": "2026-12-20T13:20:51Z",
+   "phase": "boot, menus and movies",
+   "speed_pct": 100.1,
+   "low_pct": 100.0,
+   "windows": 35,
+   "seconds": 73,
+   "last_vsync": 4272,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "First movie-end hook (readMpeg's wait): never called; the movies go through the per-frame player."
+  },
+  {
+   "run": "boot69",
+   "at": "2026-12-20T13:26:25Z",
+   "phase": "boot, menus and movies",
+   "speed_pct": 100.0,
+   "low_pct": 100.0,
+   "windows": 13,
+   "seconds": 28,
+   "last_vsync": 1660,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "Hook on the per-frame player's wait: the logo and intro sound play to their end."
+  },
+  {
+   "run": "boot71",
+   "at": "2026-12-20T13:40:09Z",
+   "phase": "match",
+   "speed_pct": 100.1,
+   "low_pct": 96.8,
+   "windows": 23,
+   "seconds": 129,
+   "last_vsync": 7661,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "Route to a match with the hook: full speed, no sound gaps, the logo ends clean."
+  },
+  {
+   "run": "boot72",
+   "at": "2026-12-20T13:52:30Z",
+   "phase": "match",
+   "speed_pct": 100.1,
+   "low_pct": 100.0,
+   "windows": 22,
+   "seconds": 127,
+   "last_vsync": 7486,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "Route to a match with reverb: Studio Medium preset logged, full speed."
   }
  ],
  "meta": [
@@ -833,11 +898,11 @@
   },
   {
    "label": "Left out",
-   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%)."
+   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%).; boot68: A trace run that showed the hook was not called (same cause as boot67).; boot70: The Mac was busy (load average 36): 15-90% speed.; boot73: The Mac was busy again: the story movie did not reach its end in 170 s."
   },
   {
    "label": "Generated",
-   "value": "2026-12-20T12:40:13Z"
+   "value": "2026-12-20T13:59:35Z"
   }
  ]
 }

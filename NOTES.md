@@ -5,6 +5,11 @@ to the fork's `main` (as a fix) and get a line here.
 
 ## Status
 
+- 2026-12-20: **sound fixes from the player's report ("some issues, especially with
+  the sound").** The end of every movie with sound no longer repeats its last
+  128 ms (item 18), and the sound chip now has reverb, which the game turns on in
+  its matches for nearly every sound (item 19). What else was checked, and found to
+  be the game's own: item 20. The play copy is now engine d6a23d3.
 - 2026-12-20: **the menus after a match run at full speed again** (they had dropped
   to 14%, item 16) and **the keyboard controls follow the game's own** (the player
   could not shoot: fire was on Shift, item 17). Every PS2 button was checked in a
@@ -56,7 +61,8 @@ The same kit as Manhunt's, game names changed:
   it after a check (it refuses while the game is running). First copy: engine
   2ab9fdf, built from the committed files while unchecked work sat aside. Second
   (2026-12-20 12:25): engine 1cf7088, movie sound and the menu crash fix. Third
-  (2026-12-20 13:38): engine 2722b35, the menus after a match at full speed.
+  (2026-12-20 13:38): engine 2722b35, the menus after a match at full speed. Fourth
+  (2026-12-20 14:58): engine d6a23d3, movie endings without the stutter, reverb.
 - Keyboard (`controls.txt`, made from `tools/controls_default.txt`; the table at its
   top): drive W A S D or the arrows, gas Z (twice: turbo), turbo B, brake C, tight
   turn X, machine gun SPACE or J, fire weapon F or K, weapons Q / E (or U / O), rear
@@ -219,6 +225,7 @@ In the order they came up (NEW_GAME.md section 5: first picture, menus, movies, 
     game had stopped demuxing; taking the whole buffer had always left it pictures
     to finish on (it checks for the abort after each picture). Set aside, the patch
     kept outside git: it needs the stand-in to end a movie the game flushes early.
+    Fixed another way (item 18): the sound is sent on while the last pictures play.
 15. **Crash in the menus: "EE invocation stack space exhausted"** (2026-12-20, the
     player's first session: the car select screen, after scrolling through about
     eight cars, 42 s in). Each car plays a short movie (`CI2_CS.PSS`, ...) and the
@@ -256,6 +263,50 @@ In the order they came up (NEW_GAME.md section 5: first picture, menus, movies, 
     lights), R3 and Square twice use turbo (the bar drops), X turns tight (boot64);
     Select + down changes the camera, Select + right the HUD (boot63). The keys file
     loads without warnings (boot65).
+18. **The end of every movie with sound stuttered** (2026-12-20, the player's report
+    after the third play copy). A recording of the sound chip's output
+    (`PS2X_SPU2_WAV`, new) compared with the files (scratch tools: per-block
+    alignment of the recording against the PSS sound): the Incognito logo matched
+    at 70-77 dB up to 7.19 s of its 8.04 s, then jumped back 128 ms and repeated
+    that piece until the picture ended. Every movie goes through
+    `playMpegMovieWithDB`, then `updateMpegMovieDecoding` once a frame (`readMpeg`
+    has the same code but nothing calls its `playMpegMovie`). It sends the sound to
+    989snd's 24 KB IOP buffer (`proceedAudio`) only while it still has data to
+    demultiplex; once all of it is, it waits for the last pictures (each frame:
+    `videoDecIsFlushed`, `videoDecGetState`, `switchThread`) and sends nothing, so
+    the IOP plays its buffer around. The MPEG stand-in is 17-19 pictures ahead at
+    that point (`[MPEG:programEnd] decoded=19`), so the wait was most of a second.
+    Fix (game branch, d74172c): `videoDecIsFlushed` called from that wait (return
+    address 0x1df15c) for a movie with sound (gp-0x350C) sends the thread to
+    `proceedAudio` first, with the return address set back to the call (0x1df154
+    has an entry point), so 989snd's RPC can wait safely inside it; the second time
+    round it runs the game's function. Checked (boot69, boot71): the logo's sound
+    plays to 7.92 s and stops with the picture (all 1543168 bytes sent), the intro
+    to its end; menus, car select and the match as before. The menus' clips
+    (`TTL_GM`, `GM_CS1`, the car clips) have no sound and are left alone. Not
+    checked yet: a story movie played to its end (the same path).
+19. **No reverb** (same report). `[spu2:uses]` (new: what the sound driver turned on
+    that the chip emulation lacks, every 10 s when it changes) showed effects on for
+    both cores all the time, with nearly every voice sent to them in the match and
+    an effect return volume (EVOL) of 0x3332 there (0x3064 in the menus, one
+    voice); no noise, pitch modulation or volume sweeps. The chip had no reverb, so
+    that part of the sound was missing. Fix (main, 3402909): the PS1's reverb
+    (psx-spx), run by each core in its effect area at 24 kHz a channel with the
+    hardware's 39-tap half-band filter. The game asks for libsd's Studio Medium
+    preset (`[spu2:reverb]` logs the registers: psx-spx's table times 4). A Python
+    model of the same algorithm with those settings, fed one click: the other side
+    after 0.1 s, 60 dB down within 0.7 s, stable. Recorded: the reverb adds 6-25 dB
+    below the direct sound in the menus; the match at full speed, no gaps (boot72).
+20. **Checked and left as they are** (same report): the clipping in the match (the
+    mix past full scale on up to 0.3% of samples in a heavy fight, the player's
+    session up to 1529 per 10 s) is the game's own mix: master volumes 0x3FFF (full,
+    as PCSX2 reads them), core 1 takes core 0 at AVOL 0x7FFF, so the chip's two-stage
+    routing gives the same level as the emulation's sum; the Windows recomp's
+    recordings clip as much, on its emulated and its native mixer. At full speed
+    the sound has no gaps (boot71: none from boot to the match; boot72: one of 21 ms
+    as the match loaded). Gaps and a pitch wobble (up to ±5%) come only when the
+    game drops below full speed (the player's session: 6 s of a heavy fight at
+    69-78%): that is the VU1 work in heavy fights, a later speed step.
 
 Measuring: run with the display asleep, as `tools/run_boot.py` assumes. With the
 display on and the runner's window behind another app (a video playing), macOS slows
@@ -321,6 +372,18 @@ loading screens); `[slowloop]` lines show "frame uploads" per pass.
 
 `29bded7` (2026-12-20): `PS2X_AUTOPRESS` takes `L3` and `R3` (the sticks pushed in).
 
+`6eec6fd` (2026-12-20): SPU2 diagnostics. `PS2X_SPU2_WAV=<file>` records the sound
+chip's mix (48 kHz 16-bit stereo, up to 20 minutes, playable at any moment);
+`[spu2:uses]` lines (every 10 s of sound, when they change) show what the sound
+driver turned on that is not emulated or only in part. Worth a look in Manhunt's
+log: whether its driver uses noise, pitch modulation or volume sweeps.
+
+`3402909` (2026-12-20): SPU2 reverb (item 19). Any game whose sound driver turns
+effects on (ATTR bit 7, voices in VMIXEL/ER, EVOL) now has its reverb; before, that
+part of the sound was silent. Manhunt: worth a listen (its echoes, if it uses any);
+`[spu2:reverb]` lines show the preset it asks for. Its save states still load (the
+reverb's small state is not saved).
+
 ## New test switches
 
 - `PS2X_SHOT_CIRCUITS=1` (with `PS2X_SHOT_VSYNC`): `_c1/_c2.png` and `_c1a/_c2a.png`
@@ -347,6 +410,11 @@ loading screens); `[slowloop]` lines show "frame uploads" per pass.
 - Window pictures in a match need `PS2X_SHOT_WINDOW=1`: in GPU-only drawing the
   `vsync_*.png` pictures are the CPU's stale picture; `window_*.png` is what shows.
 - `PS2X_KEYMAP` is read from the runner's folder (`recomp/game`): give a full path.
+- `PS2X_SPU2_WAV=file` (from 6eec6fd): the sound chip's mix as a WAV file (give a
+  full path; test runs only, it is game sound).
+- `PS2X_TMB_MOVIE_SOUND_END=0`: the movies' sound stops at the last demux again
+  (before d74172c); `PS2X_TMB_MOVIE_TRACE=1` logs each look at the decoder while a
+  movie's last pictures play.
 
 ## Progress dashboard
 

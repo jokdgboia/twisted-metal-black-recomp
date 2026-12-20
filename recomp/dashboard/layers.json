@@ -47,7 +47,7 @@
    "layer": "Sound",
    "status": "working",
    "when": "2026-12-20",
-   "detail": "Menus, match and now the movies play sound; the movie sound matches the files bit for bit while the game feeds it. Left: the last half second of each movie repeats a short loop (fix in test), and the match mix clips on about 0.3% of samples (finding out why). Nobody has listened yet."
+   "detail": "Menus, match and movies play sound; the movie sound matches the files while the game feeds it. The player heard problems: the end of each movie repeated its last 128 ms (fixed: the sound is sent on while the last pictures play) and the chip had no reverb, which the game turns on in matches (added). The clipping in heavy fights is the game's own mix. Left: gaps only when a heavy fight drops below full speed."
   },
   {
    "order": 8,
@@ -70,11 +70,11 @@
   },
   {
    "label": "Left out",
-   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%)."
+   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%).; boot68: A trace run that showed the hook was not called (same cause as boot67).; boot70: The Mac was busy (load average 36): 15-90% speed.; boot73: The Mac was busy again: the story movie did not reach its end in 170 s."
   },
   {
    "label": "Generated",
-   "value": "2026-12-20T12:40:13Z"
+   "value": "2026-12-20T13:59:35Z"
   }
  ]
 }

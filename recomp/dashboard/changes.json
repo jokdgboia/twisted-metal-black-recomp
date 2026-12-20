@@ -1,6 +1,26 @@
 {
  "rows": [
   {
+   "when": "2026-12-20T14:58+01:00",
+   "where": "play copy",
+   "what": "Updated to engine d6a23d3: movie endings without the stutter, reverb."
+  },
+  {
+   "when": "2026-12-20T14:55+01:00",
+   "where": "engine main",
+   "what": "3402909: the sound chip's reverb (the PS1/PS2 algorithm with the hardware's 24 kHz filter)."
+  },
+  {
+   "when": "2026-12-20T14:42+01:00",
+   "where": "engine game branch",
+   "what": "d74172c: a movie's sound is sent on while its last pictures play (no more repeat at the end)."
+  },
+  {
+   "when": "2026-12-20T14:41+01:00",
+   "where": "engine main",
+   "what": "6eec6fd: PS2X_SPU2_WAV records the sound chip's mix; [spu2:uses] reports what the driver turns on."
+  },
+  {
    "when": "2026-12-20T13:50+01:00",
    "where": "game repo",
    "what": "Keyboard layout made from the game's own controls (fire on F/K, machine gun on SPACE/J, window keys moved to 7 8 9 0); notes on the menu slowdown and the controls."
@@ -109,11 +129,11 @@
   },
   {
    "label": "Left out",
-   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%)."
+   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%).; boot68: A trace run that showed the hook was not called (same cause as boot67).; boot70: The Mac was busy (load average 36): 15-90% speed.; boot73: The Mac was busy again: the story movie did not reach its end in 170 s."
   },
   {
    "label": "Generated",
-   "value": "2026-12-20T12:40:13Z"
+   "value": "2026-12-20T13:59:35Z"
   }
  ]
 }
