@@ -45,16 +45,16 @@
   {
    "order": 7,
    "layer": "Sound",
-   "status": "to do",
-   "when": "",
-   "detail": "Plays: in the logs the output peaks at -7 to 0 dB in the menus and the match, with no gaps in the queue. Nobody has listened yet; 0 dB peaks may mean clipping."
+   "status": "working",
+   "when": "2026-12-20",
+   "detail": "Menus, match and now the movies play sound; the movie sound matches the files bit for bit while the game feeds it. Left: the last half second of each movie repeats a short loop (fix in test), and the match mix clips on about 0.3% of samples (finding out why). Nobody has listened yet."
   },
   {
    "order": 8,
    "layer": "Saves",
    "status": "to do",
    "when": "",
-   "detail": "The memory card answers at boot; saving and loading a story untested (tests use a copy of the card)."
+   "detail": "The memory card answers at boot (no save yet). Next: Options, Save settings to memory card, then save after a match, on a copy of the card."
   }
  ],
  "meta": [
@@ -74,7 +74,7 @@
   },
   {
    "label": "Generated",
-   "value": "2026-12-20T09:23:20Z"
+   "value": "2026-12-20T10:55:12Z"
   }
  ]
 }

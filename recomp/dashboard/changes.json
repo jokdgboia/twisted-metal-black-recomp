@@ -1,6 +1,21 @@
 {
  "rows": [
   {
+   "when": "2026-12-20T11:53+01:00",
+   "where": "game repo",
+   "what": "Notes: the movies have sound; the end-of-movie loop explained (the read loop stops sending sound early)."
+  },
+  {
+   "when": "2026-12-20T11:49+01:00",
+   "where": "engine main",
+   "what": "Movie sound: the SPU2 plays auto-DMA transfers started by IOP code, at the game's volume (5a3bdad); read-back window counters fixed (08bfedd)."
+  },
+  {
+   "when": "2026-12-20T11:27+01:00",
+   "where": "game repo",
+   "what": "Ready to play: a Mac app and a launcher that backs up the memory card, keeps a session log and runs a copy of the last checked build."
+  },
+  {
    "when": "2026-12-20T10:30+01:00",
    "where": "game repo",
    "what": "Progress dashboard: layers, current steps, speed per run and this change log."
@@ -68,7 +83,7 @@
   },
   {
    "label": "Generated",
-   "value": "2026-12-20T09:23:20Z"
+   "value": "2026-12-20T10:55:12Z"
   }
  ]
 }
