@@ -883,6 +883,84 @@
    "drawing": "GPU only",
    "rear_view": false,
    "note": "Route to a match with reverb: Studio Medium preset logged, full speed."
+  },
+  {
+   "run": "boot74",
+   "at": "2026-12-20T15:18:19Z",
+   "phase": "boot, menus and movies",
+   "speed_pct": 82.6,
+   "low_pct": 13.3,
+   "windows": 105,
+   "seconds": 215,
+   "last_vsync": 9942,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "Story movie to its end with the sound recorded: the whole 92 s sent, clean end (65-100% speed, the Mac in use)."
+  },
+  {
+   "run": "boot75",
+   "at": "2026-12-20T15:22:05Z",
+   "phase": "boot, menus and movies",
+   "speed_pct": 100.1,
+   "low_pct": 95.2,
+   "windows": 53,
+   "seconds": 109,
+   "last_vsync": 6451,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "Options > Load settings on an empty card: 'settings do not exist'."
+  },
+  {
+   "run": "boot76",
+   "at": "2026-12-20T15:24:26Z",
+   "phase": "boot, menus and movies",
+   "speed_pct": 90.8,
+   "low_pct": 58.3,
+   "windows": 47,
+   "seconds": 98,
+   "last_vsync": 5056,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "Options > HARD > Save settings > slot 1: the save files written."
+  },
+  {
+   "run": "boot77",
+   "at": "2026-12-20T15:26:05Z",
+   "phase": "boot, menus and movies",
+   "speed_pct": 100.1,
+   "low_pct": 100.0,
+   "windows": 33,
+   "seconds": 68,
+   "last_vsync": 4078,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "Boot with the settings card: Options shows HARD."
+  },
+  {
+   "run": "boot79",
+   "at": "2026-12-20T15:32:57Z",
+   "phase": "boot, menus and movies",
+   "speed_pct": 100.1,
+   "low_pct": 98.6,
+   "windows": 38,
+   "seconds": 79,
+   "last_vsync": 4667,
+   "drawing": "GPU only",
+   "rear_view": true,
+   "note": "Boot with the unlocks card: Options at the defaults."
+  },
+  {
+   "run": "boot80",
+   "at": "2026-12-20T15:34:43Z",
+   "phase": "boot, menus and movies",
+   "speed_pct": 100.1,
+   "low_pct": 100.0,
+   "windows": 33,
+   "seconds": 69,
+   "last_vsync": 4077,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "Load Game on the unlocks card: 'story data does not exist'."
   }
  ],
  "meta": [
@@ -898,11 +976,11 @@
   },
   {
    "label": "Left out",
-   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%).; boot68: A trace run that showed the hook was not called (same cause as boot67).; boot70: The Mac was busy (load average 36): 15-90% speed.; boot73: The Mac was busy again: the story movie did not reach its end in 170 s."
+   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%).; boot68: A trace run that showed the hook was not called (same cause as boot67).; boot70: The Mac was busy (load average 36): 15-90% speed.; boot73: The Mac was busy again: the story movie did not reach its end in 170 s.; boot78: A save test: the match quit after 5 s, so not a match speed run."
   },
   {
    "label": "Generated",
-   "value": "2026-12-20T13:59:35Z"
+   "value": "2026-12-20T15:36:35Z"
   }
  ]
 }

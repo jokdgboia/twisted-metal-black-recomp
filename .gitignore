@@ -21,6 +21,7 @@ __pycache__/
 *.pyc
 .DS_Store
 recomp/testcard/
+recomp/testcards/
 recomp/cards/
 recomp/savestates/
 recomp/textures/

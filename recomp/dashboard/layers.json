@@ -45,16 +45,16 @@
   {
    "order": 7,
    "layer": "Sound",
-   "status": "working",
+   "status": "done",
    "when": "2026-12-20",
-   "detail": "Menus, match and movies play sound; the movie sound matches the files while the game feeds it. The player heard problems: the end of each movie repeated its last 128 ms (fixed: the sound is sent on while the last pictures play) and the chip had no reverb, which the game turns on in matches (added). The clipping in heavy fights is the game's own mix. Left: gaps only when a heavy fight drops below full speed."
+   "detail": "Menus, match and movies play sound; the movie sound matches the files while the game feeds it. The player heard problems: the end of each movie repeated its last 128 ms (fixed: the sound is sent on while the last pictures play; the logo, the intro and a 92 s story movie now end clean) and the chip had no reverb, which the game turns on in matches (added). The clipping in heavy fights is the game's own mix. Left: gaps only when a heavy fight drops below full speed."
   },
   {
    "order": 8,
    "layer": "Saves",
-   "status": "to do",
-   "when": "",
-   "detail": "The memory card answers at boot (no save yet). Next: Options, Save settings to memory card, then save after a match, on a copy of the card."
+   "status": "working",
+   "when": "2026-12-20",
+   "detail": "Work with no engine change, on copies of the card: settings saved from Options and loaded at the next boot; unlocks saved when quitting a match; the 'does not exist' screens right on an empty card; LOAD GAME reads the card. Left: writing a story game, which needs a won level; the first play session that saves one is the check."
   }
  ],
  "meta": [
@@ -70,11 +70,11 @@
   },
   {
    "label": "Left out",
-   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%).; boot68: A trace run that showed the hook was not called (same cause as boot67).; boot70: The Mac was busy (load average 36): 15-90% speed.; boot73: The Mac was busy again: the story movie did not reach its end in 170 s."
+   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%).; boot68: A trace run that showed the hook was not called (same cause as boot67).; boot70: The Mac was busy (load average 36): 15-90% speed.; boot73: The Mac was busy again: the story movie did not reach its end in 170 s.; boot78: A save test: the match quit after 5 s, so not a match speed run."
   },
   {
    "label": "Generated",
-   "value": "2026-12-20T13:59:35Z"
+   "value": "2026-12-20T15:36:35Z"
   }
  ]
 }

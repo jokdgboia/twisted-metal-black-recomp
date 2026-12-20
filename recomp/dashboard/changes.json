@@ -1,6 +1,11 @@
 {
  "rows": [
   {
+   "when": "2026-12-20T16:35+01:00",
+   "where": "game repo",
+   "what": "tools/run_boot.py writes the log as the game prints it (Python 3.14's 128 KB file buffer made a running test's log lag); notes on saves (item 21)."
+  },
+  {
    "when": "2026-12-20T14:58+01:00",
    "where": "play copy",
    "what": "Updated to engine d6a23d3: movie endings without the stutter, reverb."
@@ -129,11 +134,11 @@
   },
   {
    "label": "Left out",
-   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%).; boot68: A trace run that showed the hook was not called (same cause as boot67).; boot70: The Mac was busy (load average 36): 15-90% speed.; boot73: The Mac was busy again: the story movie did not reach its end in 170 s."
+   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%).; boot68: A trace run that showed the hook was not called (same cause as boot67).; boot70: The Mac was busy (load average 36): 15-90% speed.; boot73: The Mac was busy again: the story movie did not reach its end in 170 s.; boot78: A save test: the match quit after 5 s, so not a match speed run."
   },
   {
    "label": "Generated",
-   "value": "2026-12-20T13:59:35Z"
+   "value": "2026-12-20T15:36:35Z"
   }
  ]
 }

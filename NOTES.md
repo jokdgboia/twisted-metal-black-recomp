@@ -5,6 +5,11 @@ to the fork's `main` (as a fix) and get a line here.
 
 ## Status
 
+- 2026-12-20: **saves work** (item 21): settings and unlocks saved to the card and
+  read back at the next boot, the "does not exist" screens right on an empty card,
+  no engine change. Writing a story game is the one path not run yet: it needs a
+  won level, so the first play session that saves one is the check. The story
+  movie's sound also plays to its end (item 18). Next: speed in heavy fights.
 - 2026-12-20: **sound fixes from the player's report ("some issues, especially with
   the sound").** The end of every movie with sound no longer repeats its last
   128 ms (item 18), and the sound chip now has reverb, which the game turns on in
@@ -283,8 +288,11 @@ In the order they came up (NEW_GAME.md section 5: first picture, menus, movies, 
     round it runs the game's function. Checked (boot69, boot71): the logo's sound
     plays to 7.92 s and stops with the picture (all 1543168 bytes sent), the intro
     to its end; menus, car select and the match as before. The menus' clips
-    (`TTL_GM`, `GM_CS1`, the car clips) have no sound and are left alone. Not
-    checked yet: a story movie played to its end (the same path).
+    (`TTL_GM`, `GM_CS1`, the car clips) have no sound and are left alone. A story
+    movie played to its end (boot74, Junkyard Dog's `X01A.PSS`, 92.16 s, at 65-100%
+    speed as the Mac was in use): all 17694720 bytes of its sound sent, 0.3 s before
+    the last picture; the recording holds its last 3 s (55 dB against the file),
+    then a 170 ms reverb tail and silence, no repeat.
 19. **No reverb** (same report). `[spu2:uses]` (new: what the sound driver turned on
     that the chip emulation lacks, every 10 s when it changes) showed effects on for
     both cores all the time, with nearly every voice sent to them in the match and
@@ -307,6 +315,31 @@ In the order they came up (NEW_GAME.md section 5: first picture, menus, movies, 
     as the match loaded). Gaps and a pitch wobble (up to ±5%) come only when the
     game drops below full speed (the player's session: 6 s of a heavy fight at
     69-78%): that is the VU1 work in heavy fights, a later speed step.
+21. **Saves** (2026-12-20): they work, no change needed. Each test on a fresh copy of
+    the empty test card (`recomp/testcards/<name>`, git-ignored; `PS2X_MC_ROOT=<it>/mc0`).
+    The game keeps everything in `BASCUS-97101/` on the card in slot 1 or 2:
+    `icon.sys` (964 bytes), `LISTICON.ICO` (74918), `BASCUS-97101` (the story games:
+    8 bytes when there are none) and `globalFile` (settings and unlocks, 72 bytes; its
+    first byte says which parts were saved: 3 both, 2 unlocks only). At boot it reads
+    `globalFile` before the title.
+    - Options > LOAD SETTINGS on an empty card: "TWISTED METAL GAME SETTINGS DO NOT
+      EXIST ... IN MEMORY CARD SLOT 1" (boot75), as on a PS2.
+    - Options > DIFFICULTY HARD > SAVE SETTINGS > slot 1: the folder and the four
+      files made, back to Options without an error (boot76). Booting with that card:
+      Options shows HARD (boot77).
+    - Story match quit from the pause menu with unsaved unlocks (the flag at
+      `shell`+0x1A188, `shell` = 0x40BCC0, set with `PS2X_POKEV="5000:425e48=1"`, as a
+      pickup or a destroyed object sets it in play): the game offered the save, X
+      twice saved `globalFile` with the unlocks, skipping the settings part (a seek
+      over it) (boot78). Booting with that card: Options shows the defaults (boot79);
+      LOAD GAME > slot 1 reads `BASCUS-97101` and says "TWISTED METAL STORY DATA
+      DOES NOT EXIST" (boot80), right for a card with no story game.
+    - Not tested: writing a story game. The game offers it when a level ends
+      (`wonLevelOverlay`, `lostLevelOverlay`) and around the story movies
+      (`uiPlayMidgameMovie`, `uiPlayEndMovie`); all of them go through
+      `UiMemCard::saveGame` and the same card calls. Check the first play session
+      that saves one (`[MC] Open ... 'BASCUS-97101/BASCUS-97101' flags=0x2..`, then
+      a write larger than 8 bytes).
 
 Measuring: run with the display asleep, as `tools/run_boot.py` assumes. With the
 display on and the runner's window behind another app (a video playing), macOS slows

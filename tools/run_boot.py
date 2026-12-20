@@ -101,7 +101,9 @@ def main():
     written = 0
     ended = None
     deadline = time.monotonic() + seconds
-    with open(log_path, 'wb') as log:
+    # Unbuffered: a run's log is current while it runs (Python's file buffer is
+    # 128 KB, so a buffered log lagged by about a minute of output).
+    with open(log_path, 'wb', buffering=0) as log:
         while True:
             left = deadline - time.monotonic()
             if left <= 0:

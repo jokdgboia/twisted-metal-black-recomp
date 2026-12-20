@@ -2,66 +2,57 @@
  "rows": [
   {
    "order": 1,
-   "step": "Movie endings: no repeating loop at the end",
+   "step": "A story movie played to its end",
    "status": "done",
-   "detail": "The player stops sending sound once the whole file is demultiplexed and waits for the last pictures, so the IOP replayed its last 128 ms for most of a second. A game hook now sends the sound on during that wait (game branch d74172c). The logo and the intro play their sound to the end (boot69, boot71).",
-   "task": "Sound fixes from the player's report; then saves",
-   "why": "The player reported \"some issues, especially with the sound\". Recordings of the sound chip's output, compared with the movie files, found the movie-end stutter; a report of what the sound driver uses found the missing reverb. Both fixed and in the play copy (engine d6a23d3).",
-   "updated": "2026-12-20T15:05+01:00"
+   "detail": "Junkyard Dog's 92 s story movie: all of its sound sent before the last picture; the recording matches the file to the end, then silence (boot74).",
+   "task": "Saves; the story movie's end",
+   "why": "Saves are the last layer of the bring-up. Tests run on fresh copies of the empty test card (recomp/testcards), never the player's card, with scripted presses and screenshots.",
+   "updated": "2026-12-20T16:36+01:00"
   },
   {
    "order": 2,
-   "step": "Reverb in the sound chip",
+   "step": "Settings: save, then load at boot",
    "status": "done",
-   "detail": "The game turns reverb on for nearly every sound in its matches (libsd's Studio Medium preset); the chip emulation had none. Added the PS1/PS2 reverb with the hardware's 24 kHz filter (engine main 3402909). Stable in a model, plausible in the menus' recording, full speed in the match (boot72).",
-   "task": "Sound fixes from the player's report; then saves",
-   "why": "The player reported \"some issues, especially with the sound\". Recordings of the sound chip's output, compared with the movie files, found the movie-end stutter; a report of what the sound driver uses found the missing reverb. Both fixed and in the play copy (engine d6a23d3).",
-   "updated": "2026-12-20T15:05+01:00"
+   "detail": "Options > HARD > Save settings > slot 1 made BASCUS-97101 with icon.sys, the icon, the story index and globalFile (boot76); the next boot read it and Options showed HARD (boot77). On an empty card Load settings says the settings do not exist (boot75).",
+   "task": "Saves; the story movie's end",
+   "why": "Saves are the last layer of the bring-up. Tests run on fresh copies of the empty test card (recomp/testcards), never the player's card, with scripted presses and screenshots.",
+   "updated": "2026-12-20T16:36+01:00"
   },
   {
    "order": 3,
-   "step": "Sound recording and driver report",
+   "step": "Unlocks saved when quitting a match",
    "status": "done",
-   "detail": "PS2X_SPU2_WAV records the chip's mix; [spu2:uses] shows what the driver turns on (engine main 6eec6fd).",
-   "task": "Sound fixes from the player's report; then saves",
-   "why": "The player reported \"some issues, especially with the sound\". Recordings of the sound chip's output, compared with the movie files, found the movie-end stutter; a report of what the sound driver uses found the missing reverb. Both fixed and in the play copy (engine d6a23d3).",
-   "updated": "2026-12-20T15:05+01:00"
+   "detail": "With the game's unsaved-unlocks flag set, quitting from the pause menu offered the save and wrote globalFile (boot78); the next boot loaded it, Options at their defaults (boot79).",
+   "task": "Saves; the story movie's end",
+   "why": "Saves are the last layer of the bring-up. Tests run on fresh copies of the empty test card (recomp/testcards), never the player's card, with scripted presses and screenshots.",
+   "updated": "2026-12-20T16:36+01:00"
   },
   {
    "order": 4,
-   "step": "Loud match mix: why it clips",
+   "step": "Load Game screen",
    "status": "done",
-   "detail": "The game's own mix: full master volumes and the chip's routing give the same level; the Windows recomp clips as much. Left as on the PS2.",
-   "task": "Sound fixes from the player's report; then saves",
-   "why": "The player reported \"some issues, especially with the sound\". Recordings of the sound chip's output, compared with the movie files, found the movie-end stutter; a report of what the sound driver uses found the missing reverb. Both fixed and in the play copy (engine d6a23d3).",
-   "updated": "2026-12-20T15:05+01:00"
+   "detail": "Reads the card's story index and says the story data does not exist, right for a card without a story game (boot80).",
+   "task": "Saves; the story movie's end",
+   "why": "Saves are the last layer of the bring-up. Tests run on fresh copies of the empty test card (recomp/testcards), never the player's card, with scripted presses and screenshots.",
+   "updated": "2026-12-20T16:36+01:00"
   },
   {
    "order": 5,
-   "step": "A story movie played to its end",
+   "step": "A story game saved in play",
    "status": "to do",
-   "detail": "Same path as the logo and intro; a run was too slow to reach the end while the Mac was busy.",
-   "task": "Sound fixes from the player's report; then saves",
-   "why": "The player reported \"some issues, especially with the sound\". Recordings of the sound chip's output, compared with the movie files, found the movie-end stutter; a report of what the sound driver uses found the missing reverb. Both fixed and in the play copy (engine d6a23d3).",
-   "updated": "2026-12-20T15:05+01:00"
+   "detail": "Offered after a level ends and around the story movies; needs a won level. The first play session that saves one is the check ([MC] lines in its log).",
+   "task": "Saves; the story movie's end",
+   "why": "Saves are the last layer of the bring-up. Tests run on fresh copies of the empty test card (recomp/testcards), never the player's card, with scripted presses and screenshots.",
+   "updated": "2026-12-20T16:36+01:00"
   },
   {
    "order": 6,
-   "step": "Saves: settings first, then a story save, then loading",
-   "status": "to do",
-   "detail": "On a copy of the memory card, never the user's own.",
-   "task": "Sound fixes from the player's report; then saves",
-   "why": "The player reported \"some issues, especially with the sound\". Recordings of the sound chip's output, compared with the movie files, found the movie-end stutter; a report of what the sound driver uses found the missing reverb. Both fixed and in the play copy (engine d6a23d3).",
-   "updated": "2026-12-20T15:05+01:00"
-  },
-  {
-   "order": 7,
    "step": "Heavy fights: VU1 work on the DMA worker",
    "status": "later",
    "detail": "The worker is about 82% busy with the rear view on: VU1 code 52%, VIF unpack 12%, GIF 9%. Below full speed the sound gaps and wobbles.",
-   "task": "Sound fixes from the player's report; then saves",
-   "why": "The player reported \"some issues, especially with the sound\". Recordings of the sound chip's output, compared with the movie files, found the movie-end stutter; a report of what the sound driver uses found the missing reverb. Both fixed and in the play copy (engine d6a23d3).",
-   "updated": "2026-12-20T15:05+01:00"
+   "task": "Saves; the story movie's end",
+   "why": "Saves are the last layer of the bring-up. Tests run on fresh copies of the empty test card (recomp/testcards), never the player's card, with scripted presses and screenshots.",
+   "updated": "2026-12-20T16:36+01:00"
   }
  ],
  "meta": [
@@ -77,11 +68,11 @@
   },
   {
    "label": "Left out",
-   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%).; boot68: A trace run that showed the hook was not called (same cause as boot67).; boot70: The Mac was busy (load average 36): 15-90% speed.; boot73: The Mac was busy again: the story movie did not reach its end in 170 s."
+   "value": "boot51: The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap).; boot62: The display was on and the user busy in other apps: macOS slowed the runner (4-67%).; boot68: A trace run that showed the hook was not called (same cause as boot67).; boot70: The Mac was busy (load average 36): 15-90% speed.; boot73: The Mac was busy again: the story movie did not reach its end in 170 s.; boot78: A save test: the match quit after 5 s, so not a match speed run."
   },
   {
    "label": "Generated",
-   "value": "2026-12-20T13:59:35Z"
+   "value": "2026-12-20T15:36:35Z"
   }
  ]
 }
