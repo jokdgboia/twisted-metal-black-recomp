@@ -31,3 +31,8 @@ recomp/shots/
 reference/
 recomp/dumps/
 recomp/dashboard/store/
+# The player's side: the app (made by tools/make_app.sh, it holds this folder's
+# path), their controls file and the session logs.
+Twisted Metal Black.app/
+controls.txt
+recomp/sessions/

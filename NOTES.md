@@ -5,6 +5,9 @@ to the fork's `main` (as a fix) and get a line here.
 
 ## Status
 
+- 2026-12-20: **ready to play from the Mac app** (`Twisted Metal Black.app`, or
+  `play_tmb.command`): see "Playing" below. The play copy is the verified build
+  (engine 2ab9fdf): the match at full speed, movies without sound, saving untested.
 - 2026-12-20: **a match is playable at full speed.** The first story match (Junkyard
   Dog, level 1) runs at 100% in the default view, at 4x resolution through the GPU
   redraw, with the CPU drawing only what the game reads back. Heavy moments (a
@@ -25,6 +28,25 @@ to the fork's `main` (as a fix) and get a line here.
   menus with the pad, the movies between them, a match.
 - 2026-12-19: set up. The disc is extracted, the function map is done, the program
   is translated and the runner builds (`ps2EntryRunner`, 71 MB, no errors).
+
+## Playing (2026-12-20)
+
+The same kit as Manhunt's, game names changed:
+
+- `Twisted Metal Black.app` (made by `tools/make_app.sh`; not in git, as it holds
+  this folder's path) or `play_tmb.command` (shows the output in Terminal too).
+  Both run `tools/launch.sh`: it backs up the memory card to
+  `recomp/cards/auto-<date>` (the ten newest kept; `tools/card.sh list` / `load`),
+  makes `controls.txt` from `tools/controls_default.txt` the first time, records
+  the session to `recomp/sessions/` (the five newest kept), then runs the play copy
+  with sound on.
+- The play copy, `recomp/play/ps2EntryRunner` with `BUILD.txt`, is the last build
+  that was checked; rebuilds don't touch it. `tools/update_play_copy.sh` replaces
+  it after a check (it refuses while the game is running). First copy: engine
+  2ab9fdf, built from the committed files while unchecked work sat aside.
+- The player's card is `recomp/game/mc0` (and `mc1`), empty on 2026-12-20. Test
+  runs keep using `recomp/testcard`. Before building or running anything, check
+  that the player isn't playing: `pgrep -lx ps2EntryRunner` also finds the play copy.
 
 ## Bring-up: problems and fixes (2026-12-19)
 
