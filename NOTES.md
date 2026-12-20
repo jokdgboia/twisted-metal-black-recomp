@@ -5,6 +5,12 @@ to the fork's `main` (as a fix) and get a line here.
 
 ## Status
 
+- 2026-12-20: **a match runs in 3D, but at 20% speed.** Scripted presses go ONE
+  PLAYER → Story → Junkyard Dog → the story movie (skipped with X) → the level intro
+  (the driver's story card, level 1 of 8, Zorko Bros. Scrap & Salvage) → the match:
+  the car, the yard and the HUD (radar, health, weapons) all look right. The 3D
+  runs at ~20% of real speed: the game thread spends 98% of its time on VIF1/VU1
+  work. Next: translate the VU1 programs (Manhunt: ~2x), then measure again.
 - 2026-12-19: **reaches the title menu at full speed.** Boot, the copyright screen,
   the Incognito movie, then the title: logo, ONE PLAYER / MULTI-PLAYER / OPTIONS /
   MOVIES / LOAD GAME and the button legend over the Sweet Tooth picture, as in the
@@ -73,6 +79,14 @@ In the order they came up (NEW_GAME.md section 5: first picture, menus, movies, 
      shows that copy (`PS2X_VSYNC_CAPTURE=0`: the old way). SCANMSK stays unemulated
      on purpose: full progressive frames look better than woven fields.
 
+9. **Skipping the story movie froze on its last frame** (speed 86%). X during a
+   movie makes `updateMpegMovieDecoding` call `videoDecAbort`, then spin on
+   `switchThread()` (`RotateThreadReadyQueue(1)`) until the decode thread ends. The
+   decode thread is priority 1; the main thread was priority 0 in the engine, so it
+   never let it run. On a PS2, libkernl's `InitThread` (called from crt0) ends with
+   `ChangeThreadPriority(GetThreadId(), 1)`; the engine's stand-in skipped that.
+   Fix (main, 2268c10): `InitThread` puts the main thread at priority 1.
+
 How these were found: `PS2X_FRAMEDUMP` (every draw of one frame), `PS2X_PROBE`
 (what covers one pixel), the new `PS2X_SHOT_CIRCUITS` (each circuit and its alpha),
 `PS2X_WRITEWATCH`, `PS2X_VIF1_BADCODE`, and the game's own symbols.
@@ -88,6 +102,12 @@ the frame back (it uses `sceGsSetDefStoreImage`/`sceGsExecStoreImage`), VIF1 DIR
 texture uploads, and the presentation in general (vblank capture; compare with
 `PS2X_VSYNC_CAPTURE=0`). The game branch is `main` + `tmb_overrides.cpp`.
 
+`2268c10` (2026-12-20): `InitThread` puts the main thread at priority 1, as libkernl
+does. Manhunt's crt0 calls the same `InitThread`, so this changes Manhunt too: its
+main thread now shares priority 1 with the threads the game creates (and the
+engine's time slices between equal priorities). Worth a full Manhunt re-test;
+`PS2X_MAIN_PRIORITY0=1` gives the old behaviour to compare.
+
 ## New test switches
 
 - `PS2X_SHOT_CIRCUITS=1` (with `PS2X_SHOT_VSYNC`): `_c1/_c2.png` and `_c1a/_c2a.png`
@@ -96,6 +116,7 @@ texture uploads, and the presentation in general (vblank capture; compare with
 - `PS2X_VIF1_BADCODE=file`: the VIF1 stream at the first impossible code.
 - `PS2X_MPEG_ES_DUMP=file`: the video stream given to the MPEG decoder.
 - `PS2X_TMB_NOWHEEL=0`: let the game talk to the (absent) wheel driver.
+- `PS2X_MAIN_PRIORITY0=1`: keep the main thread at priority 0 (before 2268c10).
 
 ## Reference: the Windows recomp
 
