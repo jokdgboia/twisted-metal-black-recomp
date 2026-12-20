@@ -121,4 +121,5 @@ def main():
               + (f' (first at {(lo + bad[0] * 256) / rate:.2f} s into the movie)' if bad else ''))
 
 
-main()
+if __name__ == '__main__':
+    main()

@@ -5,6 +5,9 @@ to the fork's `main` (as a fix) and get a line here.
 
 ## Status
 
+- 2026-12-20: **the movies have sound** (opening movies and the story movie,
+  bit-exact against the files while the game feeds it; item 14). Their last half
+  second repeats a short loop: fix in test. Not in the play copy yet.
 - 2026-12-20: **ready to play from the Mac app** (`Twisted Metal Black.app`, or
   `play_tmb.command`): see "Playing" below. The play copy is the verified build
   (engine 2ab9fdf): the match at full speed, movies without sound, saving untested.
@@ -164,6 +167,28 @@ In the order they came up (NEW_GAME.md section 5: first picture, menus, movies, 
     pool, which brightens the ground. The GPU redraw cannot express a factor above
     1 and drew it unblended. Fix (main, bde838a): the shader outputs the factor as
     the colour and GL blends Cs * Cd + Cd.
+14. **The movies were silent** (2026-12-20; `[perf] level=-99dB` through the opening
+    movies, and `[spu2] auto-DMA PCM input on core 0 is not emulated`). The movie
+    player is Sony's ezmpeg sample (`readMpeg`, `videoDec*`, `audioDec*`):
+    `pcmCallback` copies the PSS sound (an `SShd`/`SSbd` header, then 16-bit PCM in
+    512-byte left/right runs) into an EE ring, and `audioDecSendToIOP` moves it into
+    989snd's 24 KB IOP buffer. 989snd sets BVOL from the game's movie volume and MMIX
+    bits 6-7, then plays the buffer with libsd's `sceSdBlockTrans(0, 0x13, buffer,
+    0x6000)`: looping, two 12 KB halves, by auto-DMA (ADMAS, then DMA channel 4).
+    The IOP emulator moved such a DMA at once and dropped it. Fix (main, 5a3bdad):
+    the SPU2 plays an auto-DMA transfer as a stream, pulling each 1 KB block as the
+    block before it starts, mixing at BVOL where MMIX allows, and completing the DMA
+    once it has pulled the last block (libsd then starts the other half).
+    Checked with `PS2X_ADMA_DUMP` against the movies' own PCM (`tools/adma_check.py`):
+    the Incognito logo, the intro and 12.9 s of the first story movie, bit-exact
+    while the game feeds it, at the game's volume (BVOL 0x7efa).
+    The end of each movie was wrong: the last 0.7 s (logo) and 0.46 s (intro)
+    replayed the IOP buffer's last 128 ms. `readMpeg` sends sound only while it still
+    has data to demux, and the MPEG stand-in took the whole read buffer per
+    `sceMpegDemuxPssRing` call (~200 sectors, ~20 pictures decoded ahead), so the
+    last demux came ~0.6 s before the last picture. The Windows recomp found the
+    same (its notes, "Movie sound"). Fix in test: take a sector at a time up to the
+    existing 8-pictures-ahead limit.
 
 Measuring: run with the display asleep, as `tools/run_boot.py` assumes. With the
 display on and the runner's window behind another app (a video playing), macOS slows
@@ -206,6 +231,14 @@ them off), textures over pages the GPU last drew over 2 s ago. Also
 `PS2X_FRAMEDUMP=v<n>`. Manhunt never stopped GPU-only drawing, so little should
 change; its frame reads (`sceGsExecStoreImage`) now keep GPU-only on when small.
 
+`08bfedd`, `5a3bdad` (2026-12-20): auto-DMA sound input started by IOP code
+(libsd's `sceSdBlockTrans` run as the game's own module), with `PS2X_ADMA_DUMP`
+and a count of samples the mix clips (`[spu2] the mix went past full scale`); and a
+debug-counter fix for the read-back windows. Manhunt plays its movie sound through
+the EE-side sceSdRemote stand-in, not through libsd on the IOP, so its movies
+should not change; its save states still load (the SPU2 section only gained fields
+at its end). Worth a look in Manhunt's log: the clipping count.
+
 ## New test switches
 
 - `PS2X_SHOT_CIRCUITS=1` (with `PS2X_SHOT_VSYNC`): `_c1/_c2.png` and `_c1a/_c2a.png`
@@ -219,6 +252,8 @@ change; its frame reads (`sceGsExecStoreImage`) now keep GPU-only on when small.
 - `PS2X_READBACK_WINDOWS=0`: small reads of GPU-only pixels stop GPU-only drawing
   (before c2bc569).
 - `PS2X_FRAMEDUMP=v<n>`: the frame dump from emulated vsync n, for 6 vsyncs.
+- `PS2X_ADMA_DUMP=file`: the auto-DMA sound stream as read (48 kHz 16-bit stereo,
+  at most 200 s), for `tools/adma_check.py DUMP MOVIE.PSS...`.
 - Standard route to the first match (vsync-based, the same in every run):
   `PS2X_AUTOPRESS="v2000:X,v2600:X,v3400:X,v4200:X"` (ONE PLAYER, Story, Junkyard
   Dog, skip the story movie); the match starts at about vsync 4780. Add
