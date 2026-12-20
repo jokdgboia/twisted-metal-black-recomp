@@ -30,3 +30,4 @@ recomp/shots/
 # Other projects, read only for reference (never committed).
 reference/
 recomp/dumps/
+recomp/dashboard/store/

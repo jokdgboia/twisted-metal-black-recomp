@@ -1,0 +1,418 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .tmb { display: flex; flex-direction: column; gap: var(--cds-gap-xl); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+  .tmb h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+  .tmb h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+  .tmb p { margin: 0 0 var(--cds-gap-sm); }
+  .tmb-lede { margin-top: var(--cds-gap-sm) !important; max-width: 72ch; }
+  .tmb-muted { color: var(--color-fg-muted); }
+  .tmb-small { font-size: var(--cds-font-size-caption); }
+  .tmb-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: var(--cds-gap-md); }
+  .tmb-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+  .tmb-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.2; margin: var(--cds-gap-xs) 0; }
+  .tmb-tablewrap { overflow-x: auto; }
+  .tmb-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); }
+  .tmb-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .tmb-table td { padding: var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .tmb-table td.tmb-nowrap { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tmb-pill { display: inline-block; white-space: nowrap; font-size: var(--cds-font-size-caption); padding: 0 var(--cds-pad-sm); border-radius: 999px; border: 1px solid currentColor; }
+  .tmb-pill[data-s="done"] { color: var(--color-ok); }
+  .tmb-pill[data-s="working"] { color: var(--color-warn); }
+  .tmb-pill[data-s="to do"], .tmb-pill[data-s="later"] { color: var(--color-fg-muted); }
+  .tmb-chart { position: relative; min-height: 240px; }
+  .tmb-chart svg { display: block; width: 100%; overflow: visible; }
+  .tmb-chart .tick text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .tmb-chart .domain, .tmb-chart .tick line { stroke: var(--cds-chart-axis); }
+  .tmb-grid line { stroke: var(--cds-chart-grid); }
+  .tmb-tip { position: absolute; top: 0; left: 0; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); width: max-content; max-width: min(260px, 90%); z-index: 2; }
+  .tmb-tip b { display: block; font-weight: var(--cds-font-weight-medium); }
+  .tmb-tip span { display: block; color: var(--cds-text-secondary); }
+  .tmb-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); margin: var(--cds-gap-sm) 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .tmb-legend > span { display: inline-flex; align-items: center; gap: var(--cds-gap-xs); }
+  .tmb-sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--cds-chart-muted); box-sizing: border-box; }
+  .tmb-sw-hollow { background: transparent; border: 2px solid var(--cds-chart-muted); }
+  .tmb-sw-line { width: 14px; height: 0; border-radius: 0; border-top: 2px dashed var(--cds-chart-reference); background: transparent; }
+  .tmb-fail { color: var(--color-bad); }
+  .tmb-about summary { cursor: pointer; color: var(--color-fg-muted); }
+  .tmb-about p { max-width: 72ch; margin-top: var(--cds-gap-sm); }
+  .tmb-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+</style>
+
+<div class="tmb">
+  <header id="overview">
+    <h1>Twisted Metal: Black recomp</h1>
+    <p class="tmb-lede"><b data-draw="lede-done" data-source="summary" data-field="layers_done" data-row="0">—</b> of <b data-draw="lede-total" data-source="summary" data-field="layers_total" data-row="0">—</b> bring-up layers are done. The newest run that reached a match held <b><span data-draw="lede-speed" data-source="summary" data-field="newest_speed" data-row="0">—</span>%</b> of PS2 speed, and <b><span data-draw="lede-low" data-source="summary" data-field="newest_low" data-row="0">—</span>%</b> in its slowest 2 seconds.</p>
+    <p class="tmb-muted tmb-small">A PS2 disc (USA, SCUS-971.01) recompiled with PS2Recomp to run natively on a Mac. Layers follow the bring-up order of NEW_GAME.md: first picture, menus, movies, a match in 3D, sound, saves.</p>
+  </header>
+
+  <section class="tmb-tiles" id="tiles" aria-label="Headline figures">
+    <div class="tmb-card" id="tile-layers" data-embeddable>
+      <div class="tmb-muted tmb-small">Bring-up layers done</div>
+      <div class="tmb-big"><span class="dash-skeleton" data-draw="t-done" data-source="summary" data-field="layers_done" data-row="0">—</span> of <span class="dash-skeleton" data-draw="t-total" data-source="summary" data-field="layers_total" data-row="0">—</span></div>
+      <div class="tmb-muted tmb-small">Next: <span data-draw="t-next" data-source="summary" data-field="next_layer" data-row="0">—</span></div>
+    </div>
+    <div class="tmb-card" id="tile-speed" data-embeddable>
+      <div class="tmb-muted tmb-small">Newest match run, median speed</div>
+      <div class="tmb-big"><span class="dash-skeleton" data-draw="t-speed" data-source="summary" data-field="newest_speed" data-row="0">—</span>%</div>
+      <div class="tmb-muted tmb-small"><span data-draw="t-run" data-source="summary" data-field="newest_run" data-row="0">—</span>, <span data-draw="t-at" data-source="summary" data-field="newest_at" data-row="0">—</span></div>
+    </div>
+    <div class="tmb-card" id="tile-low" data-embeddable>
+      <div class="tmb-muted tmb-small">Its slowest 2 seconds</div>
+      <div class="tmb-big"><span class="dash-skeleton" data-draw="t-low" data-source="summary" data-field="newest_low" data-row="0">—</span>%</div>
+      <div class="tmb-muted tmb-small">100% is the PS2's own speed</div>
+    </div>
+    <div class="tmb-card" id="tile-runs" data-embeddable>
+      <div class="tmb-muted tmb-small">Test runs logged</div>
+      <div class="tmb-big"><span class="dash-skeleton" data-draw="t-runs" data-source="summary" data-field="runs" data-row="0">—</span></div>
+      <div class="tmb-muted tmb-small"><span data-draw="t-match-runs" data-source="summary" data-field="match_runs" data-row="0">—</span> reached a match</div>
+    </div>
+  </section>
+
+  <section class="tmb-card" id="layers">
+    <h2>Bring-up layers</h2>
+    <div class="tmb-tablewrap">
+      <table class="tmb-table" data-source="layers" data-row-key="layer">
+        <thead><tr><th data-field="layer">Layer</th><th data-field="status">Status</th><th data-field="when">Reached</th><th data-field="detail">Detail</th></tr></thead>
+        <tbody data-draw="layers-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tmb-card" id="current">
+    <h2>Now: <span data-draw="cur-task" data-source="current" data-field="task" data-row="0">—</span></h2>
+    <p class="tmb-muted"><span data-draw="cur-why" data-source="current" data-field="why" data-row="0">—</span></p>
+    <div class="tmb-tablewrap">
+      <table class="tmb-table" data-source="current" data-row-key="order">
+        <thead><tr><th data-field="order">#</th><th data-field="step">Step</th><th data-field="status">Status</th><th data-field="detail">Detail</th></tr></thead>
+        <tbody data-draw="current-rows"></tbody>
+      </table>
+    </div>
+    <p class="tmb-muted tmb-small">Updated <span data-draw="cur-updated" data-source="current" data-field="updated" data-row="0">—</span></p>
+  </section>
+
+  <section class="tmb-card" id="speed" data-embeddable>
+    <h2>Speed per test run</h2>
+    <p class="tmb-muted tmb-small">Each dot is one run's median speed, and its line reaches down to the run's slowest 2 seconds. Runs that reached the first match count only the match. The dashed line is 100%, the PS2's own speed.</p>
+    <div data-source="speed">
+      <div class="tmb-legend">
+        <span><span class="tmb-sw" data-series="gpu"></span>Match, GPU-only drawing</span>
+        <span><span class="tmb-sw tmb-sw-hollow" data-series="forced"></span>Same, kept on by a test</span>
+        <span><span class="tmb-sw" data-series="cpu"></span>Match, CPU drawing back on</span>
+        <span><span class="tmb-sw"></span>Boot, menus and movies</span>
+      </div>
+      <div class="tmb-chart" data-draw="speed-chart"></div>
+    </div>
+  </section>
+
+  <section class="tmb-card" id="trace" data-embeddable>
+    <h2>Through the newest match run, every 2 seconds</h2>
+    <p class="tmb-muted tmb-small">Run <span data-draw="trace-run" data-source="trace" data-field="run" data-row="0">—</span> from start to end: the menus, the scripted route through them, then the match, counted from vsync <span data-draw="match-from">—</span> (the solid line). Pointing at the chart also shows how busy the DMA worker was with VIF1 and VU1 work.</p>
+    <div data-source="trace">
+      <div class="tmb-legend">
+        <span><span class="tmb-sw" data-series="gpu"></span>Speed</span>
+        <span><span class="tmb-sw tmb-sw-line"></span>100%, the PS2's own speed</span>
+      </div>
+      <div class="tmb-chart" data-draw="trace-chart"></div>
+    </div>
+  </section>
+
+  <section class="tmb-card" id="changes">
+    <h2>Change log</h2>
+    <div class="tmb-tablewrap">
+      <table class="tmb-table" data-source="changes" data-row-key="what">
+        <thead><tr><th data-field="when">When</th><th data-field="where">Where</th><th data-field="what">Change</th></tr></thead>
+        <tbody data-draw="changes-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="tmb-about" id="about">
+    <summary>How these numbers are made</summary>
+    <p>Speed: every 2 seconds each test run logs how many PS2 frames (vsyncs) it emulated against the PS2's 59.94 a second. A run that took the scripted route to the first match (ONE PLAYER, Story, Junkyard Dog) counts its windows from vsync <span data-draw="match-from-2">—</span> on: the dot is their median, the line's lower end the slowest. Other runs count every window but the first. Times are the end of each run, in your time zone.</p>
+    <p>Drawing: at 4x resolution the GPU draws the picture and the CPU draws only what the game reads back. When the game reads something only the GPU drew, the CPU takes over drawing for the rest of the run, which is much slower: the engine fixes of 20 December removed those reads. Frame dumps draw on the CPU on purpose. "Kept on by a test" means a test kept GPU-only drawing on and only logged such reads.</p>
+    <p>Runs taken with the display on and the runner's window hidden are left out (macOS slows the runner then); the speed data's notes name them.</p>
+    <p>Made by <span class="tmb-code">tools/dashboard_stats.py</span> from the run logs and the hand-kept <span class="tmb-code">recomp/dashboard/notes.json</span>, and uploaded again after each verified step.</p>
+  </details>
+</div>
+
+<script>
+  // Shared by the scripts below.
+  window.tmb = {
+    MATCH_FROM_VSYNC: 4900,  // the collector's own constant: where a match run's windows start counting
+    time: d3.timeFormat('%b %-d, %H:%M'),
+    parse: (s) => (s ? d3.isoParse(s) : null),
+    pill(status) {
+      const s = document.createElement('span');
+      s.className = 'tmb-pill';
+      s.dataset.s = status;
+      s.textContent = status;
+      return s;
+    },
+    cell(tr, value, cls) {
+      const td = tr.insertCell();
+      if (cls) td.className = cls;
+      if (value instanceof Node) td.append(value);
+      else td.textContent = value === null || value === undefined || value === '' ? '—' : String(value);
+      return td;
+    },
+    // Placeholder for a table whose data is not there: empty while loading, a message on failure.
+    notReady(tbody, cols, d, what) {
+      tbody.replaceChildren();
+      if (d.status === 'error') {
+        const td = tbody.insertRow().insertCell();
+        td.colSpan = cols;
+        td.className = 'tmb-fail';
+        td.textContent = what + ' did not load.';
+      }
+    },
+    // Placeholder for a chart: a skeleton while loading, a message on failure, a dash otherwise.
+    chartNotReady(el, d, what) {
+      el.replaceChildren();
+      el.classList.toggle('dash-skeleton', d.status === 'loading');
+      if (d.status === 'loading') return;
+      const p = document.createElement('p');
+      p.className = d.status === 'error' ? 'tmb-fail' : 'tmb-muted';
+      p.textContent = d.status === 'error' ? what + ' did not load.' : '—';
+      el.append(p);
+    },
+    placeTip(el, tip, px, py) {
+      const w = tip.offsetWidth, h = tip.offsetHeight, W = el.clientWidth;
+      let left = px + 14;
+      if (left + w > W) left = Math.max(0, px - 14 - w);
+      tip.style.transform = `translate(${Math.round(left)}px, ${Math.round(Math.max(0, py - h - 8))}px)`;
+    },
+    tipLines(tip, lines) {
+      tip.replaceChildren();
+      lines.filter((l) => l).forEach((l, i) => {
+        const e = document.createElement(i === 0 ? 'b' : 'span');
+        e.textContent = l;
+        tip.append(e);
+      });
+    },
+  };
+
+  dash.calc('summary', {
+    title: 'Headline figures',
+    description: 'Layers marked done out of all layers, the first layer not done, the runs logged and those that reached a match, and the newest such run with its median and slowest 2-second speed.',
+    inputs: ['layers', 'speed'],
+    fn: (layers, speed) => {
+      const match = speed.filter((run) => run.phase === 'match').sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
+      const newest = match.length ? match[match.length - 1] : null;
+      const next = layers.find((layer) => layer.status !== 'done');
+      return [{
+        layers_done: layers.filter((layer) => layer.status === 'done').length,
+        layers_total: layers.length,
+        next_layer: next ? next.layer : 'none',
+        runs: speed.length,
+        match_runs: match.length,
+        newest_run: newest ? newest.run : null,
+        newest_speed: newest ? newest.speed_pct : null,
+        newest_low: newest ? newest.low_pct : null,
+        newest_at: newest ? newest.at : null,
+      }];
+    },
+  });
+
+  // Legend swatches take the chart colours.
+  dash.onData(() => {
+    for (const sw of document.querySelectorAll('.tmb-sw[data-series]')) {
+      const k = sw.dataset.series;
+      if (k === 'gpu') sw.style.backgroundColor = dash.colors[0];
+      else if (k === 'forced') sw.style.borderColor = dash.colors[0];
+      else if (k === 'cpu') sw.style.backgroundColor = dash.colors[1];
+    }
+  });
+</script>
+
+<script>
+  // Single numbers and words from the headline figures and the current task.
+  (function () {
+    const fromSummary = {
+      'lede-done': 'layers_done', 'lede-total': 'layers_total', 'lede-speed': 'newest_speed', 'lede-low': 'newest_low',
+      't-done': 'layers_done', 't-total': 'layers_total', 't-next': 'next_layer', 't-speed': 'newest_speed',
+      't-run': 'newest_run', 't-low': 'newest_low', 't-runs': 'runs', 't-match-runs': 'match_runs',
+    };
+    function show(el, d, field, format) {
+      if (d.status === 'loading') return;
+      el.classList.remove('dash-skeleton');
+      const row = d.status === 'ok' && Array.isArray(d.data) ? d.data[0] : null;
+      const v = row ? row[field] : null;
+      el.textContent = v === null || v === undefined || v === '' ? '—' : format ? format(v) : String(v);
+    }
+    for (const [name, field] of Object.entries(fromSummary)) {
+      dash.draw(name, (el) => show(el, dash.data('summary'), field));
+    }
+    dash.draw('t-at', (el) => show(el, dash.data('summary'), 'newest_at', (v) => tmb.time(tmb.parse(v))));
+    dash.draw('cur-task', (el) => show(el, dash.data('current'), 'task'));
+    dash.draw('cur-why', (el) => show(el, dash.data('current'), 'why'));
+    dash.draw('cur-updated', (el) => show(el, dash.data('current'), 'updated', (v) => tmb.time(tmb.parse(v))));
+    dash.draw('trace-run', (el) => show(el, dash.data('trace'), 'run'));
+    dash.draw('match-from', (el) => { el.textContent = String(tmb.MATCH_FROM_VSYNC); });
+    dash.draw('match-from-2', (el) => { el.textContent = String(tmb.MATCH_FROM_VSYNC); });
+  })();
+</script>
+
+<script>
+  // The three tables.
+  dash.draw('layers-rows', (tbody) => {
+    const d = dash.data('layers');
+    if (d.status !== 'ok') return tmb.notReady(tbody, 4, d, 'The layers');
+    tbody.replaceChildren();
+    for (const r of d.data) {
+      const tr = tbody.insertRow();
+      tmb.cell(tr, r.layer);
+      tmb.cell(tr, tmb.pill(r.status));
+      tmb.cell(tr, r.when, 'tmb-nowrap');
+      tmb.cell(tr, r.detail);
+    }
+  });
+
+  dash.draw('current-rows', (tbody) => {
+    const d = dash.data('current');
+    if (d.status !== 'ok') return tmb.notReady(tbody, 4, d, 'The current steps');
+    tbody.replaceChildren();
+    for (const r of d.data) {
+      const tr = tbody.insertRow();
+      tmb.cell(tr, r.order, 'tmb-nowrap');
+      tmb.cell(tr, r.step);
+      tmb.cell(tr, tmb.pill(r.status));
+      tmb.cell(tr, r.detail);
+    }
+  });
+
+  dash.draw('changes-rows', (tbody) => {
+    const d = dash.data('changes');
+    if (d.status !== 'ok') return tmb.notReady(tbody, 3, d, 'The change log');
+    tbody.replaceChildren();
+    const rows = d.data.slice().sort((a, b) => d3.descending(tmb.parse(a.when), tmb.parse(b.when)));
+    for (const r of rows) {
+      const tr = tbody.insertRow();
+      tmb.cell(tr, tmb.time(tmb.parse(r.when)), 'tmb-nowrap');
+      tmb.cell(tr, r.where, 'tmb-nowrap');
+      tmb.cell(tr, r.what);
+    }
+  });
+</script>
+
+<script>
+  // Speed per run: a dot at the median, a line down to the slowest 2 seconds.
+  dash.draw('speed-chart', (el) => {
+    const d = dash.data('speed');
+    if (d.status !== 'ok' || !d.data.length) return tmb.chartNotReady(el, d, 'The speed data');
+    el.classList.remove('dash-skeleton');
+    el.replaceChildren();
+    const rows = d.data.slice().sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
+    const H = 260, M = {top: 12, right: 10, bottom: 28, left: 44};
+    const W = Math.max(240, el.clientWidth);
+    const color = (r) => (r.phase !== 'match' ? 'var(--cds-chart-muted)' : r.drawing.startsWith('GPU') ? dash.colors[0] : dash.colors[1]);
+    const x = d3.scalePoint(rows.map((r) => r.run), [M.left, W - M.right]).padding(0.5);
+    const y = d3.scaleLinear([0, Math.max(110, d3.max(rows, (r) => r.speed_pct) + 5)], [H - M.bottom, M.top]);
+    const svg = d3.select(el).append('svg')
+      .attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+      .attr('role', 'img')
+      .attr('aria-label', `Speed of ${rows.length} test runs as a share of PS2 speed: median and slowest 2 seconds of each`);
+    svg.append('g').attr('class', 'tmb-grid').selectAll('line').data(y.ticks(5)).join('line')
+      .attr('x1', M.left).attr('x2', W - M.right).attr('y1', (v) => y(v)).attr('y2', (v) => y(v));
+    svg.append('line').attr('x1', M.left).attr('x2', W - M.right).attr('y1', y(100)).attr('y2', y(100))
+      .style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+    svg.append('g').attr('transform', `translate(${M.left},0)`)
+      .call(d3.axisLeft(y).ticks(5).tickFormat((v) => v + '%'))
+      .call((g) => g.select('.domain').remove());
+    const fit = Math.max(1, Math.floor((W - M.left - M.right) / 58));
+    const every = Math.ceil(rows.length / fit);
+    svg.append('g').attr('transform', `translate(0,${H - M.bottom})`)
+      .call(d3.axisBottom(x).tickValues(rows.map((r) => r.run).filter((_, i) => i % every === 0)).tickSizeOuter(0));
+    const hl = svg.append('line').attr('y1', M.top).attr('y2', H - M.bottom)
+      .style('stroke', 'var(--cds-chart-axis)').style('opacity', 0);
+    svg.append('g').selectAll('line').data(rows).join('line')
+      .attr('x1', (r) => x(r.run)).attr('x2', (r) => x(r.run))
+      .attr('y1', (r) => y(r.low_pct)).attr('y2', (r) => y(r.speed_pct))
+      .style('stroke', color).style('stroke-width', 2).style('opacity', 0.45);
+    svg.append('g').selectAll('circle').data(rows).join('circle')
+      .attr('cx', (r) => x(r.run)).attr('cy', (r) => y(r.speed_pct)).attr('r', (r) => (r.phase === 'match' ? 4 : 3))
+      .style('fill', (r) => (r.drawing === 'GPU only (forced)' ? 'var(--color-panel)' : color(r)))
+      .style('stroke', color).style('stroke-width', 1.5);
+    const tip = document.createElement('div');
+    tip.className = 'tmb-tip';
+    tip.hidden = true;
+    el.append(tip);
+    const step = x.step();
+    svg.on('pointermove', (ev) => {
+      const [mx] = d3.pointer(ev);
+      const i = Math.max(0, Math.min(rows.length - 1, Math.round((mx - x(rows[0].run)) / step)));
+      const r = rows[i];
+      hl.attr('x1', x(r.run)).attr('x2', x(r.run)).style('opacity', 1);
+      tmb.tipLines(tip, [
+        `${r.run} · ${tmb.time(tmb.parse(r.at))}`,
+        `${r.phase === 'match' ? 'Match' : 'Boot, menus and movies'}: ${r.speed_pct}% median, ${r.low_pct}% slowest 2 s`,
+        `Drawing: ${r.drawing}${r.rear_view ? ' · rear view on' : ''}`,
+        `${r.seconds} s long, reached vsync ${r.last_vsync}`,
+        r.note,
+      ]);
+      tip.hidden = false;
+      tmb.placeTip(el, tip, x(r.run), y(r.speed_pct));
+    }).on('pointerleave', () => {
+      tip.hidden = true;
+      hl.style('opacity', 0);
+    });
+  });
+</script>
+
+<script>
+  // The newest match run, window by window.
+  dash.draw('trace-chart', (el) => {
+    const d = dash.data('trace');
+    if (d.status !== 'ok' || !d.data.length) return tmb.chartNotReady(el, d, 'The newest match run');
+    el.classList.remove('dash-skeleton');
+    el.replaceChildren();
+    const rows = d.data.slice().sort((a, b) => a.t - b.t);
+    const H = 240, M = {top: 12, right: 12, bottom: 28, left: 44};
+    const W = Math.max(240, el.clientWidth);
+    const x = d3.scaleLinear(d3.extent(rows, (r) => r.t), [M.left, W - M.right]);
+    const y = d3.scaleLinear([0, Math.max(110, d3.max(rows, (r) => r.speed_pct) + 5)], [H - M.bottom, M.top]);
+    const svg = d3.select(el).append('svg')
+      .attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+      .attr('role', 'img')
+      .attr('aria-label', `Speed of run ${rows[0].run} every 2 seconds, as a share of PS2 speed`);
+    svg.append('g').attr('class', 'tmb-grid').selectAll('line').data(y.ticks(5)).join('line')
+      .attr('x1', M.left).attr('x2', W - M.right).attr('y1', (v) => y(v)).attr('y2', (v) => y(v));
+    svg.append('line').attr('x1', M.left).attr('x2', W - M.right).attr('y1', y(100)).attr('y2', y(100))
+      .style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+    const start = rows.find((r) => r.vsync >= tmb.MATCH_FROM_VSYNC);
+    if (start) {
+      svg.append('line').attr('x1', x(start.t)).attr('x2', x(start.t)).attr('y1', M.top).attr('y2', H - M.bottom)
+        .style('stroke', 'var(--cds-chart-reference)');
+    }
+    svg.append('g').attr('transform', `translate(${M.left},0)`)
+      .call(d3.axisLeft(y).ticks(5).tickFormat((v) => v + '%'))
+      .call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${H - M.bottom})`)
+      .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - M.left - M.right) / 70))).tickFormat((v) => v + ' s').tickSizeOuter(0));
+    svg.append('path').datum(rows)
+      .attr('d', d3.line().x((r) => x(r.t)).y((r) => y(r.speed_pct)))
+      .style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 2);
+    const dot = svg.append('circle').attr('r', 4).style('fill', dash.colors[0]).style('opacity', 0);
+    const tip = document.createElement('div');
+    tip.className = 'tmb-tip';
+    tip.hidden = true;
+    el.append(tip);
+    const near = d3.bisector((r) => r.t).center;
+    svg.on('pointermove', (ev) => {
+      const [mx] = d3.pointer(ev);
+      const r = rows[near(rows, x.invert(mx))];
+      dot.attr('cx', x(r.t)).attr('cy', y(r.speed_pct)).style('opacity', 1);
+      tmb.tipLines(tip, [
+        `${r.t} s · vsync ${r.vsync}`,
+        `${r.speed_pct}% of PS2 speed`,
+        r.vif1_pct === null || r.vif1_pct === undefined ? '' : `DMA worker on VIF1/VU1 work: ${r.vif1_pct}% of the time`,
+        r.vsync >= tmb.MATCH_FROM_VSYNC ? 'In the match' : 'Before the match',
+      ]);
+      tip.hidden = false;
+      tmb.placeTip(el, tip, x(r.t), y(r.speed_pct));
+    }).on('pointerleave', () => {
+      tip.hidden = true;
+      dot.style('opacity', 0);
+    });
+  });
+</script>

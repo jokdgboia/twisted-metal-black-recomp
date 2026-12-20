@@ -202,6 +202,24 @@ change; its frame reads (`sceGsExecStoreImage`) now keep GPU-only on when small.
   Dog, skip the story movie); the match starts at about vsync 4780. Add
   `v4800:X:900` (accelerate), `v5300:T:20` (rear view), R1 (fire) and stick moves.
 
+## Progress dashboard
+
+A private dashboard page (the Data artifact type) shows the bring-up layers, the
+current task's steps, speed per test run, the newest match run every 2 seconds and a
+dated change log. Its data lives in `recomp/dashboard/`:
+
+- `notes.json`, kept by hand: layers, current task and steps, change log, notes on
+  single runs, runs left out (and why).
+- `python3 tools/dashboard_stats.py` turns it and the run logs into `layers`, `current`,
+  `changes`, `speed` and `trace.json` (each `{rows, meta}`, the script's own code in
+  `meta`). Speed of a run that took the standard route = the median of its 2-s windows
+  from vsync 4900 on; the drawing mode (GPU only, CPU again, frame dump, forced) and
+  the rear view come from the log.
+- To update the page: upload the five files to the artifact (new addresses into
+  `assets.json`), `python3 tools/dashboard_docs.py`, then write
+  `recomp/dashboard/store/*.json` to the artifact's store (git-ignored). The page
+  itself is `recomp/dashboard/index.html`.
+
 ## Reference: the Windows recomp
 
 `reference/TMB_Recomp` (git-ignored) is a read-only clone of TheBozos/TMB_Recomp, a
