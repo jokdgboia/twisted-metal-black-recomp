@@ -662,6 +662,32 @@
    "drawing": "GPU only",
    "rear_view": false,
    "note": "First run with movie sound: checked against the movie files."
+  },
+  {
+   "run": "boot53",
+   "at": "2026-12-20T11:16:08Z",
+   "phase": "boot, menus and movies",
+   "speed_pct": 100.1,
+   "low_pct": 100.0,
+   "windows": 41,
+   "seconds": 84,
+   "last_vsync": 5026,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "Car select stress test with the movie-ending change: hung when a clip was cut short."
+  },
+  {
+   "run": "boot54",
+   "at": "2026-12-20T11:25:05Z",
+   "phase": "boot, menus and movies",
+   "speed_pct": 100.1,
+   "low_pct": 99.2,
+   "windows": 47,
+   "seconds": 98,
+   "last_vsync": 5781,
+   "drawing": "GPU only",
+   "rear_view": false,
+   "note": "Car select stress test, crash fix only: 54 car changes, no error, full speed."
   }
  ],
  "meta": [
@@ -681,7 +707,7 @@
   },
   {
    "label": "Generated",
-   "value": "2026-12-20T10:55:12Z"
+   "value": "2026-12-20T11:26:37Z"
   }
  ]
 }

@@ -51,24 +51,29 @@
   }
  ],
  "current": {
-  "task": "Sound: movie endings and the loud match mix; then saves",
-  "why": "Movie sound works; two flaws left before asking the user to listen. Saves come next in NEW_GAME.md's order.",
-  "updated": "2026-12-20T12:00+01:00",
+  "task": "Fixes from the first play session; then movie endings, the match mix, saves",
+  "why": "The user played the first copy and the game crashed on the car select screen. Fixed and in the play copy; the earlier sound work continues.",
+  "updated": "2026-12-20T12:35+01:00",
   "steps": [
+   {
+    "step": "Crash on the car select screen (\"EE invocation stack space exhausted\")",
+    "status": "done",
+    "detail": "Each car's movie made a new thread, and each took one of 16 handler stacks for good. Deleted threads now give theirs back (engine main c991e23). 54 car changes in boot54: no error. In the play copy (engine 1cf7088)."
+   },
    {
     "step": "Movie sound through the SPU2's auto-DMA",
     "status": "done",
-    "detail": "Engine main 5a3bdad. Checked against the movie files: bit-exact while the game feeds it (boot52)."
+    "detail": "Engine main 5a3bdad. Bit-exact against the movie files while the game feeds it (boot52). In the play copy."
    },
    {
     "step": "Movie endings: no repeating loop in the last half second",
     "status": "working",
-    "detail": "The MPEG stand-in now takes a CD sector at a time up to 8 pictures ahead; built, waiting for a run with the display asleep."
+    "detail": "Taking a CD sector at a time fixed the timing but hung the car select screen when a clip was cut short (the game ends a movie early with a code the stand-in never sees). Set aside; needs the stand-in to end a movie the game flushes."
    },
    {
     "step": "Loud match mix: which voices clip",
     "status": "working",
-    "detail": "0.3-0.4% of samples past full scale, up to 1.7x. A report of the voices behind it is built."
+    "detail": "0.3-0.4% of samples past full scale, up to 1.7x. A report of the voices behind it is built (set aside until a match run)."
    },
    {
     "step": "Saves: settings first, then a story save, then loading",
@@ -83,6 +88,16 @@
   ]
  },
  "changes": [
+  {
+   "when": "2026-12-20T12:27+01:00",
+   "where": "game repo",
+   "what": "Notes: the menu crash and its fix; the movie-ending change set aside; play copy updated to engine 1cf7088."
+  },
+  {
+   "when": "2026-12-20T12:25+01:00",
+   "where": "engine main",
+   "what": "A deleted thread's handler stacks are reused (c991e23): fixes the crash on the car select screen after about eight cars."
+  },
   {
    "when": "2026-12-20T11:53+01:00",
    "where": "game repo",
@@ -152,7 +167,9 @@
  "runs": {
   "boot46": "Profiled the DMA worker with macOS sample.",
   "boot50": "The longest match run: 200 s.",
-  "boot52": "First run with movie sound: checked against the movie files."
+  "boot52": "First run with movie sound: checked against the movie files.",
+  "boot53": "Car select stress test with the movie-ending change: hung when a clip was cut short.",
+  "boot54": "Car select stress test, crash fix only: 54 car changes, no error, full speed."
  },
  "left_out": {
   "boot51": "The display was on and the runner's window hidden behind a video: macOS slowed the runner (App Nap)."

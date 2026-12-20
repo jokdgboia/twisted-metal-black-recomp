@@ -1,6 +1,16 @@
 {
  "rows": [
   {
+   "when": "2026-12-20T12:27+01:00",
+   "where": "game repo",
+   "what": "Notes: the menu crash and its fix; the movie-ending change set aside; play copy updated to engine 1cf7088."
+  },
+  {
+   "when": "2026-12-20T12:25+01:00",
+   "where": "engine main",
+   "what": "A deleted thread's handler stacks are reused (c991e23): fixes the crash on the car select screen after about eight cars."
+  },
+  {
    "when": "2026-12-20T11:53+01:00",
    "where": "game repo",
    "what": "Notes: the movies have sound; the end-of-movie loop explained (the read loop stops sending sound early)."
@@ -83,7 +93,7 @@
   },
   {
    "label": "Generated",
-   "value": "2026-12-20T10:55:12Z"
+   "value": "2026-12-20T11:26:37Z"
   }
  ]
 }

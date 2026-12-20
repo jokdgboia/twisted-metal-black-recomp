@@ -2,48 +2,57 @@
  "rows": [
   {
    "order": 1,
-   "step": "Movie sound through the SPU2's auto-DMA",
+   "step": "Crash on the car select screen (\"EE invocation stack space exhausted\")",
    "status": "done",
-   "detail": "Engine main 5a3bdad. Checked against the movie files: bit-exact while the game feeds it (boot52).",
-   "task": "Sound: movie endings and the loud match mix; then saves",
-   "why": "Movie sound works; two flaws left before asking the user to listen. Saves come next in NEW_GAME.md's order.",
-   "updated": "2026-12-20T12:00+01:00"
+   "detail": "Each car's movie made a new thread, and each took one of 16 handler stacks for good. Deleted threads now give theirs back (engine main c991e23). 54 car changes in boot54: no error. In the play copy (engine 1cf7088).",
+   "task": "Fixes from the first play session; then movie endings, the match mix, saves",
+   "why": "The user played the first copy and the game crashed on the car select screen. Fixed and in the play copy; the earlier sound work continues.",
+   "updated": "2026-12-20T12:35+01:00"
   },
   {
    "order": 2,
-   "step": "Movie endings: no repeating loop in the last half second",
-   "status": "working",
-   "detail": "The MPEG stand-in now takes a CD sector at a time up to 8 pictures ahead; built, waiting for a run with the display asleep.",
-   "task": "Sound: movie endings and the loud match mix; then saves",
-   "why": "Movie sound works; two flaws left before asking the user to listen. Saves come next in NEW_GAME.md's order.",
-   "updated": "2026-12-20T12:00+01:00"
+   "step": "Movie sound through the SPU2's auto-DMA",
+   "status": "done",
+   "detail": "Engine main 5a3bdad. Bit-exact against the movie files while the game feeds it (boot52). In the play copy.",
+   "task": "Fixes from the first play session; then movie endings, the match mix, saves",
+   "why": "The user played the first copy and the game crashed on the car select screen. Fixed and in the play copy; the earlier sound work continues.",
+   "updated": "2026-12-20T12:35+01:00"
   },
   {
    "order": 3,
-   "step": "Loud match mix: which voices clip",
+   "step": "Movie endings: no repeating loop in the last half second",
    "status": "working",
-   "detail": "0.3-0.4% of samples past full scale, up to 1.7x. A report of the voices behind it is built.",
-   "task": "Sound: movie endings and the loud match mix; then saves",
-   "why": "Movie sound works; two flaws left before asking the user to listen. Saves come next in NEW_GAME.md's order.",
-   "updated": "2026-12-20T12:00+01:00"
+   "detail": "Taking a CD sector at a time fixed the timing but hung the car select screen when a clip was cut short (the game ends a movie early with a code the stand-in never sees). Set aside; needs the stand-in to end a movie the game flushes.",
+   "task": "Fixes from the first play session; then movie endings, the match mix, saves",
+   "why": "The user played the first copy and the game crashed on the car select screen. Fixed and in the play copy; the earlier sound work continues.",
+   "updated": "2026-12-20T12:35+01:00"
   },
   {
    "order": 4,
-   "step": "Saves: settings first, then a story save, then loading",
-   "status": "to do",
-   "detail": "On a copy of the memory card, never the user's own.",
-   "task": "Sound: movie endings and the loud match mix; then saves",
-   "why": "Movie sound works; two flaws left before asking the user to listen. Saves come next in NEW_GAME.md's order.",
-   "updated": "2026-12-20T12:00+01:00"
+   "step": "Loud match mix: which voices clip",
+   "status": "working",
+   "detail": "0.3-0.4% of samples past full scale, up to 1.7x. A report of the voices behind it is built (set aside until a match run).",
+   "task": "Fixes from the first play session; then movie endings, the match mix, saves",
+   "why": "The user played the first copy and the game crashed on the car select screen. Fixed and in the play copy; the earlier sound work continues.",
+   "updated": "2026-12-20T12:35+01:00"
   },
   {
    "order": 5,
+   "step": "Saves: settings first, then a story save, then loading",
+   "status": "to do",
+   "detail": "On a copy of the memory card, never the user's own.",
+   "task": "Fixes from the first play session; then movie endings, the match mix, saves",
+   "why": "The user played the first copy and the game crashed on the car select screen. Fixed and in the play copy; the earlier sound work continues.",
+   "updated": "2026-12-20T12:35+01:00"
+  },
+  {
+   "order": 6,
    "step": "Heavy fights: VU1 work on the DMA worker",
    "status": "later",
    "detail": "The worker is about 82% busy with the rear view on: VU1 code 52%, VIF unpack 12%, GIF 9%.",
-   "task": "Sound: movie endings and the loud match mix; then saves",
-   "why": "Movie sound works; two flaws left before asking the user to listen. Saves come next in NEW_GAME.md's order.",
-   "updated": "2026-12-20T12:00+01:00"
+   "task": "Fixes from the first play session; then movie endings, the match mix, saves",
+   "why": "The user played the first copy and the game crashed on the car select screen. Fixed and in the play copy; the earlier sound work continues.",
+   "updated": "2026-12-20T12:35+01:00"
   }
  ],
  "meta": [
@@ -63,7 +72,7 @@
   },
   {
    "label": "Generated",
-   "value": "2026-12-20T10:55:12Z"
+   "value": "2026-12-20T11:26:37Z"
   }
  ]
 }
