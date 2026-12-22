@@ -5,12 +5,12 @@
   "type": "recomp",
   "original": { "region": "USA", "revision": "1.00", "serial": "SCUS-97101" },
   "project": "Twisted Metal: Black Recomp",
-  "status": "exploring",
+  "status": "in-progress",
   "targets": ["macOS"],
   "toolchain": "Ps2recomp",
-  "approach": "Static recompilation with PS2Recomp into a native Apple Silicon app, using the engine fork built for Manhunt",
+  "approach": "Static recompilation with PS2Recomp into a native Apple Silicon app; VU1 microcode translated ahead of time; GPU redraw at higher resolution",
   "maintainers": [{ "name": "jokdgboia", "link": "https://github.com/jokdgboia" }],
   "links": [{ "label": "Engine fork", "url": "https://github.com/jokdgboia/PS2Recomp/tree/twistedmetalblack-recomp" }],
   "tags": ["apple-silicon"],
-  "notes": "Just started: the game's program is translated and the native build compiles; first boot is next. The repository holds the tools and notes; it contains no game data, so you need your own copy of the game."
+  "notes": "Boots and plays on Apple Silicon Macs: the menus, the movies with their sound, and the first story level at full speed at 4x internal resolution; the heaviest fights still dip below full speed. The sound chip's reverb is emulated, settings and unlocks save to the memory card, the keyboard follows the game's own controls and controllers work. The repository holds the tools, notes and engine changes; it contains no game data, so you need your own copy of the game."
 }
